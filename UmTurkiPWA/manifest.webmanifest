@@ -1,0 +1,19 @@
+{
+  "name": "طبخ أم تركي",
+  "short_name": "أم تركي",
+  "description": "وصفات البيت الأصيل من الأكلات السعودية والخليجية والحلويات والمعجنات",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#3E2A1A",
+  "theme_color": "#6B4A2F",
+  "categories": ["food", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

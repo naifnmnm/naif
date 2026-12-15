@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة تحكم طبخ أم تركي</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+:root{--beige:#F5EBDD;--cream:#FFFBF5;--brown:#6B4A2F;--dark:#3E2A1A;--gold:#C9A227;--red:#C0392B;--green:#2E7D32;--line:#eadfce}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI",Arial,sans-serif;background:var(--cream);color:var(--dark)}
+.hide{display:none!important}
+button{font-family:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 18px;font-size:15px;background:var(--brown);color:#fff;transition:.15s}
+button:hover{filter:brightness(1.08)} button:disabled{opacity:.5;cursor:default}
+button.gold{background:var(--gold)} button.ghost{background:var(--beige);color:var(--brown)} button.danger{background:var(--red)}
+input,select,textarea{width:100%;padding:11px;border:1px solid #d9c9b3;border-radius:12px;font-family:inherit;font-size:15px;background:#fff;color:var(--dark)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+textarea{min-height:110px;resize:vertical}
+label{display:block;font-size:13px;color:var(--brown);margin:12px 0 4px;font-weight:bold}
+
+/* login */
+.center-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,var(--brown),var(--dark))}
+.login-card{background:var(--cream);border-radius:28px;padding:36px 28px;max-width:400px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.logo{width:92px;height:92px;border-radius:50%;background:var(--beige);display:flex;align-items:center;justify-content:center;font-size:48px;margin:0 auto 14px}
+.login-card h1{margin:0;color:var(--brown);font-size:26px}
+.login-card p{color:var(--brown);margin:8px 0 22px}
+.gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#333;border:1px solid #ddd;padding:13px;font-size:16px;font-weight:bold}
+.gbtn svg{width:22px;height:22px}
+
+/* app */
+header{background:var(--brown);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:19px;color:var(--gold);flex:1}
+.user{display:flex;align-items:center;gap:8px;font-size:13px}
+.user img{width:34px;height:34px;border-radius:50%;background:var(--beige);object-fit:cover}
+main{max-width:1100px;margin:0 auto;padding:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 10px rgba(107,74,47,.1);border-top:4px solid var(--gold)}
+.stat b{display:block;font-size:30px;color:var(--brown)} .stat span{font-size:13px;color:var(--brown)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tools input{flex:2;min-width:180px}.tools select{flex:1;min-width:150px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.rc{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 2px 10px rgba(107,74,47,.12);display:flex;flex-direction:column}
+.rc .img{height:140px;background:linear-gradient(135deg,rgba(201,162,39,.35),var(--beige));display:flex;align-items:center;justify-content:center;font-size:52px;position:relative}
+.rc .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rc .star{position:absolute;top:8px;left:8px;background:var(--gold);color:#fff;border-radius:20px;padding:2px 9px;font-size:12px;z-index:1}
+.rc .body{padding:12px;flex:1}.rc b{display:block;font-size:16px}.rc small{color:var(--brown)}
+.rc .act{padding:0 12px 12px}.rc .act button{width:100%}
+.empty{text-align:center;padding:50px;color:var(--brown);grid-column:1/-1}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(40,26,15,.6);z-index:20;overflow:auto;padding:16px}
+.sheet{background:var(--cream);border-radius:24px;max-width:720px;margin:20px auto;padding:20px}
+.sheet h2{margin:0 0 6px;color:var(--brown)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:120px}
+.chk{display:flex;align-items:center;gap:8px;margin-top:14px}.chk input{width:auto}
+.preview{width:100%;max-height:230px;object-fit:cover;border-radius:14px;margin-top:8px}
+.btns{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}.btns button{flex:1;min-width:110px}
+.tabs{display:flex;gap:10px;margin-bottom:16px}.tabs button{flex:1}
+.badge{background:var(--red);color:#fff;border-radius:20px;padding:1px 8px;font-size:12px;margin-right:6px}
+.oc{background:#fff;border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 2px 10px rgba(107,74,47,.12);border-right:5px solid var(--gold)}
+.oc.new{border-right-color:var(--red)} .oc.done{border-right-color:var(--green)} .oc.cancelled{opacity:.6}
+.oc h3{margin:0 0 4px;font-size:17px}.oc .meta{color:var(--brown);font-size:13px}
+.oc ul{margin:8px 0;padding-right:20px}.oc .links a{color:var(--brown);margin-left:12px;font-weight:bold}
+.oc .ctl{display:flex;gap:8px;align-items:center;margin-top:10px}.oc .ctl select{flex:1}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--dark);color:#fff;padding:12px 20px;border-radius:14px;z-index:50;max-width:90%;text-align:center}
+#toast.err{background:var(--red)}
+</style>
+</head>
+<body>
+
+<!-- تسجيل الدخول -->
+<div id="vLogin" class="center-screen hide">
+  <div class="login-card">
+    <div class="logo">🍲</div>
+    <h1>طبخ أم تركي</h1>
+    <p>لوحة تحكم المطوّر</p>
+    <button class="gbtn" id="btnGoogle">
+      <svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.2 5.5-4.7 7.2l7.6 5.9c4.4-4.1 6.9-10.1 6.9-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+      الدخول بحساب قوقل
+    </button>
+  </div>
+</div>
+
+<!-- حساب غير مصرّح -->
+<div id="vDenied" class="center-screen hide">
+  <div class="login-card">
+    <div class="logo">🔒</div>
+    <h1>غير مصرّح</h1>
+    <p>الحساب <b id="deniedEmail" dir="ltr"></b> ليس له صلاحية الإدارة.</p>
+    <p id="deniedNote" style="font-size:13px"></p>
+    <button class="ghost" id="btnOutDenied" style="width:100%">تسجيل الخروج</button>
+  </div>
+</div>
+
+<!-- اللوحة -->
+<div id="vApp" class="hide">
+  <header>
+    <h1>🍲 لوحة تحكم طبخ أم تركي</h1>
+    <div class="user"><img id="uImg" alt="" class="hide"><span id="uName"></span></div>
+    <button class="ghost" id="btnOut" style="padding:8px 14px">خروج</button>
+  </header>
+  <main>
+    <div class="tabs">
+      <button class="gold" id="tabBtnR">🍲 الوصفات</button>
+      <button class="ghost" id="tabBtnO">🛒 الطلبات <span class="badge hide" id="oBadge">0</span></button>
+    </div>
+    <div id="tabRecipes">
+    <div class="stats">
+      <div class="stat"><b id="sTotal">0</b><span>إجمالي الوصفات</span></div>
+      <div class="stat"><b id="sFeat">0</b><span>وصفات مميزة</span></div>
+      <div class="stat"><b id="sImg">0</b><span>لها صور</span></div>
+      <div class="stat"><b id="sNoImg">0</b><span>بدون صور</span></div>
+    </div>
+    <div class="tools">
+      <input id="q" placeholder="ابحث باسم الوصفة...">
+      <select id="fCat"></select>
+      <button class="gold" id="btnNew">+ وصفة جديدة</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    </div>
+    <div id="tabOrders" class="hide">
+      <div class="tools"><select id="oFilter"><option value="">كل الطلبات</option><option value="new">جديد</option><option value="preparing">قيد التحضير</option><option value="done">مكتمل</option><option value="cancelled">ملغي</option></select><button class="ghost" id="btnRefresh">تحديث</button></div>
+      <div id="orders"></div>
+    </div>
+  </main>
+</div>
+
+<!-- محرر الوصفة -->
+<div id="modal" class="modal hide">
+  <div class="sheet">
+    <h2 id="edTitle">وصفة</h2>
+    <label>اسم الوصفة</label><input id="f_title">
+    <div class="row">
+      <div><label>الرمز (إيموجي)</label><input id="f_emoji" maxlength="4"></div>
+      <div><label>التصنيف</label><select id="f_category"></select></div>
+      <div><label>الصعوبة</label><select id="f_difficulty"><option>سهل</option><option>متوسط</option><option>صعب</option></select></div>
+    </div>
+    <div class="row">
+      <div><label>التحضير (دقيقة)</label><input id="f_prep" type="number" min="0"></div>
+      <div><label>الطبخ (دقيقة)</label><input id="f_cook" type="number" min="0"></div>
+      <div><label>عدد الأشخاص</label><input id="f_servings" type="number" min="1"></div>
+      <div><label>المشاهدات</label><input id="f_views" type="number" min="0"></div>
+      <div><label>السعر (ر.س) اختياري</label><input id="f_price" type="number" min="0" step="0.5"></div>
+    </div>
+    <div class="chk"><input type="checkbox" id="f_featured"><span>وصفة مميزة</span></div>
+    <label>وصف مختصر</label><textarea id="f_desc" style="min-height:70px"></textarea>
+    <label>المكونات (مكوّن في كل سطر)</label><textarea id="f_ing"></textarea>
+    <label>الخطوات (خطوة في كل سطر)</label><textarea id="f_steps"></textarea>
+    <label>نصيحة أم تركي</label><input id="f_tip">
+    <label>صورة الوصفة</label>
+    <input type="file" id="f_file" accept="image/*">
+    <input id="f_image" placeholder="أو الصق رابط الصورة" dir="ltr" style="margin-top:8px">
+    <img id="prev" class="preview hide" alt="">
+    <div class="btns">
+      <button class="gold" id="btnSave">حفظ</button>
+      <button class="ghost" id="btnCancel">إلغاء</button>
+      <button class="danger hide" id="btnDel">حذف</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="hide"></div>
+
+<script>
+const SUPABASE_URL = "https://zwzquykdodfesidfvknx.supabase.co";
+const SUPABASE_KEY = "sb_publishable_a3TgAM8OObiWgHsCwfXUbw_5FaJ-QT_";
+const BUCKET = "recipe-images";
+const CATS = {SAUDI:"🍚 الأكلات السعودية والخليجية",MAIN:"🍗 الأطباق الرئيسية",SOUP:"🍲 الشوربات",SALAD:"🥗 السلطات والمقبلات",DESSERT:"🍰 الحلويات",PASTRY:"🥐 المعجنات والمخبوزات",DRINK:"🍹 العصائر والمشروبات",FAST:"🍝 الأكلات السريعة"};
+
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = id => document.getElementById(id);
+let recipes = [], editing = null, booting = false;
+
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(t,err){const e=$("toast");e.textContent=t;e.classList.toggle("err",!!err);e.classList.remove("hide");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add("hide"),err?6000:3000);}
+function view(name){["vLogin","vDenied","vApp"].forEach(i=>$(i).classList.toggle("hide",i!==name));}
+
+$("f_category").innerHTML = Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+$("fCat").innerHTML = '<option value="">كل التصنيفات</option>' + Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+
+$("btnGoogle").onclick = async () => {
+  const {error} = await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});
+  if(error) toast("تعذر بدء الدخول: "+error.message,true);
+};
+async function logout(){ await sb.auth.signOut(); location.href = location.pathname; }
+$("btnOut").onclick = logout; $("btnOutDenied").onclick = logout;
+
+async function boot(){
+  if(booting) return; booting = true;
+  try{
+    const {data:{session}} = await sb.auth.getSession();
+    if(!session){ view("vLogin"); return; }
+    if(location.hash.includes("access_token")) history.replaceState(null,"",location.pathname+location.search);
+    const u = session.user, meta = u.user_metadata||{};
+    $("uName").textContent = meta.full_name || u.email;
+    if(meta.avatar_url){ $("uImg").src = meta.avatar_url; $("uImg").classList.remove("hide"); }
+    $("deniedEmail").textContent = u.email||"";
+    const {data:ok,error} = await sb.rpc("is_admin");
+    if(error){ $("deniedNote").textContent = "تعذر التحقق: "+error.message+" (تأكد من تشغيل ملف 1_setup.sql)"; view("vDenied"); return; }
+    if(!ok){ view("vDenied"); return; }
+    view("vApp"); await load(); loadOrders();
+  } finally { booting = false; }
+}
+
+async function load(){
+  const {data,error} = await sb.from("recipes").select("*").order("id",{ascending:true});
+  if(error){ toast("خطأ في تحميل الوصفات: "+error.message,true); return; }
+  recipes = data||[]; render();
+}
+
+function render(){
+  $("sTotal").textContent = recipes.length;
+  $("sFeat").textContent = recipes.filter(r=>r.featured).length;
+  const withImg = recipes.filter(r=>r.image_url).length;
+  $("sImg").textContent = withImg; $("sNoImg").textContent = recipes.length - withImg;
+  const q = $("q").value.trim(), c = $("fCat").value;
+  const list = recipes.filter(r => (!q||r.title.includes(q)) && (!c||r.category===c));
+  $("grid").innerHTML = list.length ? list.map(r=>`
+    <div class="rc">
+      <div class="img">${esc(r.emoji||"🍲")}${r.image_url?`<img src="${esc(r.image_url)}" alt="" loading="lazy">`:""}${r.featured?'<span class="star">⭐ مميزة</span>':""}</div>
+      <div class="body"><b>${esc(r.title)}</b><small>${esc(CATS[r.category]||r.category)}<br>⏱ ${(+r.prep_min||0)+(+r.cook_min||0)} دقيقة • 👁 ${r.views||0}${r.price!=null?" • "+r.price+" ر.س":""}</small></div>
+      <div class="act"><button class="ghost" data-id="${r.id}">تعديل</button></div>
+    </div>`).join("") : '<div class="empty">لا توجد وصفات مطابقة</div>';
+  $("grid").querySelectorAll("button[data-id]").forEach(b=>b.onclick=()=>openEditor(recipes.find(r=>r.id==b.dataset.id)));
+}
+$("q").oninput = render; $("fCat").onchange = render;
+$("btnNew").onclick = () => openEditor(null);
+
+function setPreview(url){const p=$("prev");if(url){p.src=url;p.classList.remove("hide");}else p.classList.add("hide");}
+$("f_image").oninput = e => setPreview(e.target.value.trim());
+$("f_file").onchange = e => { const f=e.target.files[0]; if(f) setPreview(URL.createObjectURL(f)); };
+
+function openEditor(r){
+  editing = r;
+  $("edTitle").textContent = r ? "تعديل: "+r.title : "وصفة جديدة";
+  $("f_title").value = r?.title||""; $("f_emoji").value = r?.emoji||"🍲";
+  $("f_category").value = r?.category||"SAUDI"; $("f_difficulty").value = r?.difficulty||"سهل";
+  $("f_prep").value = r?.prep_min??10; $("f_cook").value = r?.cook_min??20;
+  $("f_servings").value = r?.servings??4; $("f_views").value = r?.views??0; $("f_price").value = r?.price??"";
+  $("f_featured").checked = !!r?.featured; $("f_desc").value = r?.description||"";
+  $("f_ing").value = (r?.ingredients||[]).join("\n"); $("f_steps").value = (r?.steps||[]).join("\n");
+  $("f_tip").value = r?.tip||""; $("f_image").value = r?.image_url||""; $("f_file").value = "";
+  setPreview(r?.image_url||"");
+  $("btnDel").classList.toggle("hide",!r);
+  $("modal").classList.remove("hide"); $("modal").scrollTop = 0;
+}
+$("btnCancel").onclick = () => $("modal").classList.add("hide");
+
+const lines = s => s.split("\n").map(x=>x.trim()).filter(Boolean);
+
+$("btnSave").onclick = async () => {
+  const title = $("f_title").value.trim();
+  if(!title){ toast("اكتب اسم الوصفة",true); return; }
+  const btn = $("btnSave"); btn.disabled = true;
+  try{
+    let image_url = $("f_image").value.trim() || null;
+    const file = $("f_file").files[0];
+    if(file){
+      const ext = (file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"") || "jpg";
+      const path = `${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
+      const {error:upErr} = await sb.storage.from(BUCKET).upload(path,file,{contentType:file.type,cacheControl:"31536000"});
+      if(upErr) throw upErr;
+      image_url = sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+    }
+    const row = {
+      title, emoji:$("f_emoji").value.trim()||"🍲", category:$("f_category").value, difficulty:$("f_difficulty").value,
+      prep_min:+$("f_prep").value||0, cook_min:+$("f_cook").value||0, servings:+$("f_servings").value||1, views:+$("f_views").value||0, price:$("f_price").value===""?null:+$("f_price").value,
+      featured:$("f_featured").checked, description:$("f_desc").value.trim(),
+      ingredients:lines($("f_ing").value), steps:lines($("f_steps").value), tip:$("f_tip").value.trim(), image_url
+    };
+    const res = editing ? await sb.from("recipes").update(row).eq("id",editing.id) : await sb.from("recipes").insert(row);
+    if(res.error) throw res.error;
+    $("modal").classList.add("hide"); toast("تم الحفظ ✅"); await load();
+  }catch(e){ toast("فشل الحفظ: "+(e.message||e),true); }
+  finally{ btn.disabled = false; }
+};
+
+$("btnDel").onclick = async () => {
+  if(!editing || !confirm("حذف هذه الوصفة نهائياً؟")) return;
+  const {error} = await sb.from("recipes").delete().eq("id",editing.id);
+  if(error){ toast("فشل الحذف: "+error.message,true); return; }
+  $("modal").classList.add("hide"); toast("تم الحذف"); await load();
+};
+
+const STATUS = {new:"جديد",preparing:"قيد التحضير",done:"مكتمل",cancelled:"ملغي"};
+let orders = [];
+function setTab(t){
+  $("tabRecipes").classList.toggle("hide",t!=="recipes"); $("tabOrders").classList.toggle("hide",t!=="orders");
+  $("tabBtnR").className = t==="recipes"?"gold":"ghost"; $("tabBtnO").className = t==="orders"?"gold":"ghost";
+  if(t==="orders") loadOrders();
+}
+$("tabBtnR").onclick = () => setTab("recipes"); $("tabBtnO").onclick = () => setTab("orders");
+$("btnRefresh").onclick = loadOrders; $("oFilter").onchange = renderOrders;
+async function loadOrders(){
+  const {data,error} = await sb.from("orders").select("*").order("id",{ascending:false}).limit(300);
+  if(error){ toast("تعذر تحميل الطلبات: "+error.message+" (شغّل 3_orders.sql)",true); return; }
+  orders = data||[]; renderOrders();
+}
+function waNumber(p){ let d=String(p||"").replace(/[^0-9]/g,""); if(d.startsWith("00")) d=d.slice(2); if(/^05\d{8}$/.test(d)) d="966"+d.slice(1); return d; }
+function renderOrders(){
+  const n = orders.filter(o=>o.status==="new").length;
+  $("oBadge").textContent = n; $("oBadge").classList.toggle("hide",!n);
+  const f = $("oFilter").value;
+  const list = orders.filter(o=>!f||o.status===f);
+  $("orders").innerHTML = list.length ? list.map(o=>{
+    const items = (o.items||[]).map(i=>`<li>${esc(i.title)} × ${esc(i.qty)}${i.price!=null?" — "+esc(i.price*i.qty)+" ر.س":""}</li>`).join("");
+    return `<div class="oc ${esc(o.status)}">
+      <h3>#${o.id} — ${esc(o.customer_name)}</h3>
+      <div class="meta">${new Date(o.created_at).toLocaleString("ar-SA")}</div>
+      <div class="links" style="margin-top:6px"><a href="tel:${esc(o.phone)}" dir="ltr">📞 ${esc(o.phone)}</a><a href="https://wa.me/${waNumber(o.phone)}" target="_blank" rel="noopener">واتساب</a></div>
+      <ul>${items}</ul>
+      ${o.total!=null?`<b>الإجمالي: ${esc(o.total)} ر.س</b>`:""}
+      ${o.note?`<div class="meta">ملاحظات: ${esc(o.note)}</div>`:""}
+      <div class="ctl">
+        <select data-oid="${o.id}">${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${o.status===k?"selected":""}>${v}</option>`).join("")}</select>
+        <button class="danger" data-del="${o.id}" style="padding:8px 14px">حذف</button>
+      </div></div>`;
+  }).join("") : '<div class="empty">لا توجد طلبات</div>';
+  $("orders").querySelectorAll("select[data-oid]").forEach(sel=>sel.onchange=async()=>{
+    const {error}=await sb.from("orders").update({status:sel.value}).eq("id",sel.dataset.oid);
+    if(error) toast("فشل التحديث: "+error.message,true); else { toast("تم تحديث الحالة"); loadOrders(); }
+  });
+  $("orders").querySelectorAll("button[data-del]").forEach(b=>b.onclick=async()=>{
+    if(!confirm("حذف هذا الطلب؟")) return;
+    const {error}=await sb.from("orders").delete().eq("id",b.dataset.del);
+    if(error) toast("فشل الحذف: "+error.message,true); else { toast("تم الحذف"); loadOrders(); }
+  });
+}
+
+sb.auth.onAuthStateChange((ev)=>{ if(ev==="SIGNED_IN") boot(); if(ev==="SIGNED_OUT") view("vLogin"); });
+boot();
+</script>
+</body>
+</html>

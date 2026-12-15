@@ -1,0 +1,854 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meshal Games — سلة المشتريات وإتمام الطلب</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#7C3AED',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#3F008E',
+        'on-primary-container': '#EDE0FF',
+        'secondary': '#2563EB',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#002A78',
+        'on-secondary-container': '#DBE1FF',
+        'accent': '#A855F7',
+        'success': '#10B981',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'error': '#EF4444',
+        'on-error': '#1C1C1C',
+        'background': '#0C0E13',
+        'on-background': '#E2E2E9',
+        'surface': '#111318',
+        'surface-container-lowest': '#0C0E13',
+        'surface-container-low': '#1A1B21',
+        'surface-container': '#1E2025',
+        'surface-container-high': '#282A2F',
+        'surface-container-highest': '#33353A',
+        'on-surface': '#E2E2E9',
+        'on-surface-variant': '#CCC3D8',
+        'outline': '#958DA1',
+        'outline-variant': '#332E3E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cairo"', 'sans-serif'],
+        'headline': ['"Cairo"', 'sans-serif'],
+        'title': ['"Cairo"', 'sans-serif'],
+        'body': ['"Tajawal"', 'sans-serif'],
+        'label': ['"Tajawal"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '58px', letterSpacing: '0px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&amp;family=Tajawal:wght@400;500;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header & Navigation (Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg h-20 flex items-center justify-between gap-gutter-md">
+        <!-- Brand Logo -->
+        <a href="index.html" class="flex items-center gap-gutter-sm shrink-0">
+          <span class="w-10 h-10 rounded bg-primary flex items-center justify-center text-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">sports_esports</span>
+          </span>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface leading-none">Meshal Games</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent">متجر الحسابات الرقمية</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="التنقل الرئيسي" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="index.html" class="font-label text-label-lg text-on-surface-variant hover:text-accent transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">صفحة البداية</span>
+          </a>
+          <a href="index.html#categories" class="font-label text-label-lg text-on-surface-variant hover:text-accent transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">أقسام الألعاب</span>
+          </a>
+          <a href="index.html#featured" class="font-label text-label-lg text-on-surface-variant hover:text-accent transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">الحسابات المميزة</span>
+          </a>
+          <a href="index.html#offers" class="font-label text-label-lg text-on-surface-variant hover:text-accent transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">العروض</span>
+          </a>
+          <a href="index.html#latest" class="font-label text-label-lg text-on-surface-variant hover:text-accent transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">أحدث الحسابات</span>
+          </a>
+          <a href="index.html#faq" class="font-label text-label-lg text-on-surface-variant hover:text-accent transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">الأسئلة الشائعة</span>
+          </a>
+        </nav>
+
+        <!-- Global Actions -->
+        <div class="flex items-center gap-gutter-sm">
+          <!-- Cart Button (Active) -->
+          <a href="#cart-section" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="سلة المشتريات" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container border border-primary text-accent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_cart</span>
+            <span id="header-cart-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="absolute -top-1.5 -left-1.5 inline-flex items-center justify-center min-w-5 h-5 px-gutter-xs rounded-full bg-primary text-on-primary tabular-nums">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">2</span>
+            </span>
+          </a>
+
+          <!-- Login Button -->
+          <button id="open-login-btn" type="button" onclick="openLoginModal()" aria-label="تسجيل الدخول" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-surface-container border border-outline-variant text-on-surface hover:border-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span id="header-login-label" data-design-text-token="label-lg" class="font-label text-label-lg">تسجيل الدخول</span>
+          </button>
+
+          <!-- Primary Header CTA -->
+          <a href="index.html#featured" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-accent transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">تصفح الحسابات</span>
+          </a>
+
+          <!-- Mobile Menu Button -->
+          <button id="mobile-menu-btn" type="button" aria-label="فتح القائمة" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container border border-outline-variant text-on-surface hover:border-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-nav" class="hidden lg:hidden border-t border-outline-variant bg-surface-container-low px-gutter-md py-gutter-md">
+        <nav aria-label="تنقل الجوال" class="flex flex-col gap-gutter-sm">
+          <a href="index.html" class="py-gutter-xs font-label text-label-lg text-on-surface-variant">الرئيسية</a>
+          <a href="index.html#categories" class="py-gutter-xs font-label text-label-lg text-on-surface-variant">أقسام الألعاب</a>
+          <a href="index.html#featured" class="py-gutter-xs font-label text-label-lg text-on-surface-variant">الحسابات المميزة</a>
+          <a href="index.html#offers" class="py-gutter-xs font-label text-label-lg text-on-surface-variant">العروض والخصومات</a>
+          <a href="#cart-section" class="py-gutter-xs font-label text-label-lg text-accent">سلة المشتريات</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="cart-section" class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-gutter-lg py-gutter-xl">
+
+      <!-- Page Header & Steps -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md pb-gutter-lg mb-gutter-xl border-b border-outline-variant">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">سلة المشتريات وإتمام الطلب</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-xs">
+            راجع الحسابات المختارة، أدخل بيانات التسليم، وأكمل طلبك مباشرة عبر واتساب المتجر.
+          </p>
+        </div>
+
+        <!-- Step Indicator -->
+        <div class="flex items-center gap-gutter-sm">
+          <span id="step-1-pill" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container border border-primary font-label text-label-sm">
+            <span class="tabular-nums">1.</span>
+            <span>السلة والبيانات</span>
+          </span>
+          <span class="material-symbols-outlined text-outline text-body-lg" aria-hidden="true">chevron_left</span>
+          <span id="step-2-pill" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-sm">
+            <span class="tabular-nums">2.</span>
+            <span>تأكيد الطلب</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Checkout Workspace (Grid: Cart Items + Customer Form & Summary) -->
+      <div id="checkout-view" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Right Column (7 cols): Cart Items List -->
+        <section aria-labelledby="cart-items-heading" class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 id="cart-items-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+              المنتجات المختارة (<span id="items-count-text" class="tabular-nums">2</span>)
+            </h2>
+            <button type="button" onclick="clearCart()" class="font-label text-label-sm text-error hover:underline">
+              إفراغ السلة
+            </button>
+          </div>
+
+          <div id="cart-list" class="flex flex-col gap-gutter-md">
+            <!-- Cart items rendered by JS -->
+          </div>
+
+          <!-- Quick Add Suggestions -->
+          <div class="mt-gutter-md bg-surface-container-low rounded-md border border-outline-variant p-gutter-md">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface mb-gutter-sm">أضف حساباً إضافياً بسرعة</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <div class="bg-surface-container rounded border border-outline-variant p-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBxIiRh_khZgNORn6ajc5JympAiav4uE-NZARUMJyW-cXT8WNqcnbVLER_5GJeZpOT2_qpozqS4hZl5yHxRCNBntlrRO6M4TzKI3vI9nCKWlJ7F1_oyXfTKymNd_odoxjTFyUVe2-qZvzYIZVLUiIBMkpBU8q4nWRt_7COJdJK4-8c5f9Ow_ANj4qEzxVt4E0THhO2mWpi7PbQwOC5fx86DVias8Zs0N8siXLFO0JDkizTM98Xs2_dptInK" alt="حساب Fortnite OG" class="w-12 h-12 rounded object-cover shrink-0">
+                  <div class="min-w-0">
+                    <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">حساب فورتنايت OG</p>
+                    <p data-design-text-token="label-sm" class="font-mono text-label-sm text-on-primary-container tabular-nums">780 SAR</p>
+                  </div>
+                </div>
+                <button type="button" onclick="addSampleItem(&#39;fn-410&#39;, &#39;حساب فورتنايت OG + بلاك نايت&#39;, &#39;Fortnite&#39;, &#39;PC / PS5&#39;, 780, &#39;../../images/account_fortnite.jpg&#39;)" class="shrink-0 px-gutter-sm py-gutter-xs rounded bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary font-label text-label-sm transition-colors duration-state-change">
+                  + إضافة
+                </button>
+              </div>
+
+              <div class="bg-surface-container rounded border border-outline-variant p-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBDLLrTfqbUIVImvVLdVlwgS8pnJH-R3sf0IEO4BR5xzUVsDCzEtW08LFkUBOByjnII_8ch5zV5VbOihlFUKJHSJ6R0vb0QDjXsQpfN6aPkv484plNUc-mDjiC5rYZBVIQ9-MQcOwWtgsC_pecRqP6uRK8zLW1RregbaFem8UfjXhYyR0fEJKeWmItEwkUMF8gnOFdtV2nvVYp7hKMkFRVmGHtRB9TOiZ9IZ2mInvhySB6GQEw" alt="حساب EA FC 25" class="w-12 h-12 rounded object-cover shrink-0">
+                  <div class="min-w-0">
+                    <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">حساب EA FC 25</p>
+                    <p data-design-text-token="label-sm" class="font-mono text-label-sm text-on-primary-container tabular-nums">350 SAR</p>
+                  </div>
+                </div>
+                <button type="button" onclick="addSampleItem(&#39;fc-25&#39;, &#39;حساب EA FC 25 — تشكيلة 92&#39;, &#39;FIFA / EA FC&#39;, &#39;PlayStation 5&#39;, 350, &#39;../../images/account_fc.jpg&#39;)" class="shrink-0 px-gutter-sm py-gutter-xs rounded bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary font-label text-label-sm transition-colors duration-state-change">
+                  + إضافة
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Left Column (5 cols): Customer Info Form & Order Summary -->
+        <aside aria-labelledby="checkout-form-heading" class="lg:col-span-5 bg-surface-container rounded-md border border-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="border-b border-outline-variant pb-gutter-md">
+            <h2 id="checkout-form-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">بيانات العميل وإتمام الطلب</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-xs text-balance">يتم إنشاء رقم طلب تلقائي وحفظه ثم تحويلك لواتساب المتجر.</p>
+          </div>
+
+          <form id="checkout-form" novalidate onsubmit="handleCheckoutSubmit(event)" class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="cust-name" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">الاسم الكامل</label>
+              <input id="cust-name" required type="text" placeholder="مثال: مشعل الحربي" class="w-full rounded bg-surface-container-high border border-outline-variant text-on-surface placeholder-outline px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="cust-phone" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">رقم الواتساب / الجوال</label>
+              <input id="cust-phone" required type="tel" placeholder="05xxxxxxxx" class="w-full rounded bg-surface-container-high border border-outline-variant text-on-surface placeholder-outline px-gutter-md py-gutter-sm font-mono text-body-md focus:border-primary focus:ring-0 tabular-nums">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="cust-email" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">البريد الإلكتروني (اختياري لربط الحساب)</label>
+              <input id="cust-email" type="email" placeholder="name@example.com" class="w-full rounded bg-surface-container-high border border-outline-variant text-on-surface placeholder-outline px-gutter-md py-gutter-sm font-mono text-body-md focus:border-primary focus:ring-0">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="cust-payment" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">وسيلة الدفع المفضلة</label>
+              <select id="cust-payment" class="w-full rounded bg-surface-container-high border border-outline-variant text-on-surface px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0">
+                <option value="تحويل بنكي (الراجحي / الأهلي)">تحويل بنكي (الراجحي / الأهلي)</option>
+                <option value="STC Pay">STC Pay</option>
+                <option value="مدى / Apple Pay عبر رابط الدفع">مدى / Apple Pay عبر رابط الدفع</option>
+              </select>
+            </div>
+
+            <!-- Coupon Input -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="coupon-input" data-design-text-token="label-sm" class="font-label text-label-sm text-outline">كود الخصم (اختياري — جرّب MESHAL10)</label>
+              <div class="flex gap-gutter-xs">
+                <input id="coupon-input" type="text" placeholder="أدخل كود الخصم" class="flex-1 rounded bg-surface-container-high border border-outline-variant text-on-surface placeholder-outline px-gutter-md py-gutter-sm font-mono text-body-md focus:border-primary focus:ring-0">
+                <button type="button" onclick="applyCoupon()" class="px-gutter-md py-gutter-sm rounded bg-surface-container-high border border-outline-variant text-on-surface hover:border-primary font-label text-label-sm">تطبيق</button>
+              </div>
+              <span id="coupon-feedback" class="hidden font-label text-label-sm text-success"></span>
+            </div>
+
+            <!-- Totals Box -->
+            <div class="bg-surface-container-low rounded border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm mt-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">المجموع الفرعي</span>
+                <span id="summary-subtotal" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">1,140 SAR</span>
+              </div>
+              <div id="discount-row" class="hidden flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-success">الخصم (10%)</span>
+                <span id="summary-discount" class="font-mono text-mono-md text-success tabular-nums">-0 SAR</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">رسوم التسليم الفوري</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">مجاني</span>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">الإجمالي المستحق</span>
+                <span id="summary-total" data-design-text-token="title-lg" class="font-mono text-title-lg text-on-primary-container tabular-nums">1,140 SAR</span>
+              </div>
+            </div>
+
+            <p id="checkout-error" class="hidden font-label text-label-sm text-error text-center"></p>
+
+            <button id="submit-order-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-primary text-on-primary hover:bg-accent transition-colors duration-state-change disabled:opacity-40">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">إتمام الطلب عبر واتساب</span>
+            </button>
+
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-outline text-center text-balance">
+              جميع الطلبات محمية بضمان Meshal Games الذهبي للتسليم الفوري.
+            </p>
+          </form>
+        </aside>
+      </div>
+
+      <!-- Order Success View (Shown after checkout) -->
+      <section id="order-success-view" class="hidden max-w-2xl mx-auto bg-surface-container rounded-md border border-success p-gutter-xl text-center flex flex-col items-center gap-gutter-lg">
+        <span class="w-16 h-16 rounded-full bg-surface-container-high border border-success text-success flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">check_circle</span>
+        </span>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">تم تسجيل طلبك بنجاح</h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">
+            شكراً لثقتك بمتجر Meshal Games. تم حفظ الطلب وإصدار رقم المرجع التالي:
+          </p>
+        </div>
+
+        <div class="bg-surface-container-low rounded-md border border-outline-variant px-gutter-xl py-gutter-md flex flex-col gap-gutter-xs w-full">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline">رقم الطلب التلقائي</span>
+          <span id="generated-order-id" data-design-text-token="headline-md" class="font-mono text-headline-md text-accent tabular-nums">MG-2026-000000</span>
+          <span id="success-order-meta" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-xs"></span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-gutter-md w-full">
+          <a id="open-whatsapp-order-link" href="https://wa.me/966531902179" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-success text-on-success hover:opacity-90 font-label text-label-lg transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+            <span>إرسال الطلب عبر واتساب الآن</span>
+          </a>
+
+          <button type="button" onclick="resetToCheckout()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-surface-container-high border border-outline-variant text-on-surface hover:border-primary font-label text-label-lg transition-colors duration-state-change">
+            <span>العودة إلى السلة</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer (Shell Parity) -->
+    <footer class="bg-surface-container-lowest border-t border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-gutter-xl grid grid-cols-1 md:grid-cols-3 gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 rounded bg-primary flex items-center justify-center text-on-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">sports_esports</span>
+            </span>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Meshal Games</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            متجرك الموثوق لبيع حسابات الألعاب الرقمية في السعودية والخليج بأعلى معايير الأمان والتسليم الفوري.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">روابط تهمك</h3>
+          <nav aria-label="روابط التذييل" class="flex flex-col gap-gutter-xs">
+            <a href="index.html#featured" class="font-body text-body-md text-on-surface-variant hover:text-accent">تصفح الحسابات</a>
+            <a href="index.html#offers" class="font-body text-body-md text-on-surface-variant hover:text-accent">العروض والخصومات</a>
+            <a href="index.html#faq" class="font-body text-body-md text-on-surface-variant hover:text-accent">سياسة الاسترجاع والضمان</a>
+            <a href="index.html#faq" class="font-body text-body-md text-on-surface-variant hover:text-accent">شروط الاستخدام</a>
+          </nav>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">التواصل وخدمة العملاء</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">فريق الدعم متاح يومياً للرد على استفساراتكم وتسليم الطلبات.</p>
+          <a href="https://wa.me/966531902179" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-gutter-sm rounded bg-surface-container border border-success text-success hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">0531902179</span>
+          </a>
+        </div>
+      </div>
+      <div class="border-t border-outline-variant py-gutter-md px-gutter-md text-center">
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-outline">
+          جميع الحقوق محفوظة © 2026 متجر Meshal Games
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Floating WhatsApp Support Button -->
+  <a href="https://wa.me/966531902179" target="_blank" rel="noopener noreferrer" aria-label="تواصل معنا عبر واتساب 0531902179" class="fixed bottom-gutter-lg left-gutter-lg z-40 inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-success text-on-success hover:opacity-90 transition-opacity duration-state-change">
+    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat</span>
+    <span data-design-text-token="label-lg" class="font-label text-label-lg hidden sm:inline">واتساب المتجر</span>
+  </a>
+
+  <script data-stitch-original-script="2e6b9f29f7c0e30b===../../images/account_pubg.jpg|||52c509c9395030d7===../../images/account_valorant.jpg|||f40becfcb6442ff6===../../images/account_ps_steam.jpg">
+    (function () {
+      // Supabase Integration Config (Live Project)
+      const SUPABASE_CONFIG = {
+        url: 'https://dveehsutgxrlxytvxcnk.supabase.co',
+        anonKey: 'sb_publishable_xUD7i7RLnyRwgVPwKxcpLw_x-CjjWUb'
+      };
+
+      const DEFAULT_ITEMS = [
+        {
+          id: 'pubg-79',
+          name: 'حساب ببجي ميثيك فاشن + M4 ثلجي',
+          game: 'PUBG Mobile',
+          platform: 'iOS / Android',
+          price: 650,
+          qty: 1,
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrDGXO23P5h28_uNqQao5XgPSUXce51Z5DnuMRnPGMMMMZzh77d2KOJtM0eT995PXMkU8Mr5stAH6VdARgRniuUUJ5iNUjslgUNpIJLhUakRSGCA4ahILGQ_ZQoh9Olo9z9aP9dmMC3bpUvfn088X7JucwA8miZcJe7fb32KcjIEX-VRj1Q7PjrwOu6EAEWBWX7szwNhvxqiw3mYEsMtYHhWcobTG2PKH-Rptzuli_mSjYI-adS4Cw'
+        },
+        {
+          id: 'val-145',
+          name: 'حساب فالورانت سيرفر البحرين + 38 سكن',
+          game: 'Valorant',
+          platform: 'PC',
+          price: 490,
+          qty: 1,
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrBJdjUJDfKSNTlsjiH514ZXrrBMibXNM2IRRlc6Sk7yy4t0RSs7Ekj18c4BXJYkvBb6QX8Yla4yUUIGLXDG8pkzJ5WFg1eNMaWMo_h3coY9KN7j1F1cJru2_5Ijf0gz63mgISQNVCWn8Eh4lRqK0gXUihX6_fURY_KZRyD5EEY0-e0YOxFnFmKwIAMZvRKgivMxCt-T17FTbMkUhYTzI6VbHw-8t7a2uKp50XtNpBCvLrmz-FYAfCrZ7dU'
+        }
+      ];
+
+      let cart = [];
+      try {
+        const saved = localStorage.getItem('meshal_cart');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          cart = Array.isArray(parsed) && parsed.length > 0 ? parsed : DEFAULT_ITEMS.slice();
+        } else {
+          cart = DEFAULT_ITEMS.slice();
+        }
+      } catch (e) {
+        cart = DEFAULT_ITEMS.slice();
+      }
+
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileNav = document.getElementById('mobile-nav');
+      if (mobileMenuBtn && mobileNav) {
+        mobileMenuBtn.addEventListener('click', function () {
+          mobileNav.classList.toggle('hidden');
+        });
+      }
+
+      function saveCart() {
+        try {
+          localStorage.setItem('meshal_cart', JSON.stringify(cart));
+        } catch (e) {}
+      }
+
+      let discountRate = 0;
+
+      window.applyCoupon = function () {
+        const code = document.getElementById('coupon-input').value.trim().toUpperCase();
+        const fb = document.getElementById('coupon-feedback');
+        if (code === 'MESHAL10') {
+          discountRate = 0.10;
+          fb.textContent = 'تم تطبيق خصم 10% بنجاح!';
+          fb.classList.remove('hidden', 'text-error');
+          fb.classList.add('text-success');
+        } else {
+          discountRate = 0;
+          fb.textContent = 'كود الخصم غير صالح';
+          fb.classList.remove('hidden', 'text-success');
+          fb.classList.add('text-error');
+        }
+        renderCart();
+      };
+
+      function renderCart() {
+        const listEl = document.getElementById('cart-list');
+        const badgeEl = document.querySelector('#header-cart-badge span');
+        const countEl = document.getElementById('items-count-text');
+        const subtotalEl = document.getElementById('summary-subtotal');
+        const discountRow = document.getElementById('discount-row');
+        const discountEl = document.getElementById('summary-discount');
+        const totalEl = document.getElementById('summary-total');
+        const submitBtn = document.getElementById('submit-order-btn');
+
+        const totalQty = cart.reduce(function (sum, item) { return sum + (item.qty || 1); }, 0);
+        const subtotalPrice = cart.reduce(function (sum, item) { return sum + (item.price * (item.qty || 1)); }, 0);
+        const discountAmount = Math.round(subtotalPrice * discountRate);
+        const finalPrice = subtotalPrice - discountAmount;
+
+        if (badgeEl) badgeEl.textContent = String(totalQty);
+        if (countEl) countEl.textContent = String(totalQty);
+        if (subtotalEl) subtotalEl.textContent = subtotalPrice.toLocaleString('en-US') + ' SAR';
+        if (discountRow && discountEl) {
+          if (discountAmount > 0) {
+            discountRow.classList.remove('hidden');
+            discountEl.textContent = '-' + discountAmount.toLocaleString('en-US') + ' SAR';
+          } else {
+            discountRow.classList.add('hidden');
+          }
+        }
+        if (totalEl) totalEl.textContent = finalPrice.toLocaleString('en-US') + ' SAR';
+        if (submitBtn) submitBtn.disabled = cart.length === 0;
+
+        if (!listEl) return;
+
+        if (cart.length === 0) {
+          listEl.innerHTML =
+            '<div class="bg-surface-container rounded-md border border-outline-variant p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">' +
+              '<span class="material-symbols-outlined text-headline-lg text-outline" aria-hidden="true">shopping_cart</span>' +
+              '<p class="font-title text-title-md text-on-surface">سلة المشتريات فارغة</p>' +
+              '<p class="font-body text-body-md text-on-surface-variant">أضف حساباً من المقترحات أدناه أو عد لتصفح المتجر.</p>' +
+            '</div>';
+          return;
+        }
+
+        listEl.innerHTML = cart.map(function (item) {
+          const imgSrc = item.image || 'https://lh3.googleusercontent.com/aida/ALJJyrBnD7p1032CUOpIlwltS4qGkJVkEQWuDL5DWfMNM4splI59OPUtATWsKAvDQC3XSwUvDD1q8Fhq9WpdUPo_woz4lwTJIhwNX4uRf00w76gQUal_3do6JjQqlsnTXqfGSNsHkJHUo6R0A7_7Db_vvl6Kb2AQ_TVjKvp2MhfcJxZ_skVa23Roi7nE9F6Lagu0-BI7Lqw_tAaXOMKU0zOJOq3lx1jOJvbQpemgqYNZ0oLX6Dc-7k1Jm32rDvk4';
+          const gameLabel = item.game || 'حساب رقمي';
+          const platformLabel = item.platform || 'متعدد المنصات';
+          const lineTotal = item.price * (item.qty || 1);
+
+          return (
+            '<article class="bg-surface-container rounded-md border border-outline-variant p-gutter-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">' +
+              '<div class="flex items-center gap-gutter-md">' +
+                '<img src="' + imgSrc + '" alt="' + item.name + '" class="w-20 h-16 rounded object-cover bg-surface-container-low shrink-0">' +
+                '<div class="flex flex-col gap-gutter-xs">' +
+                  '<div class="flex items-center gap-gutter-xs">' +
+                    '<span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">' + gameLabel + '</span>' +
+                    '<span class="font-label text-label-sm text-outline">' + platformLabel + '</span>' +
+                  '</div>' +
+                  '<h3 class="font-title text-title-md text-on-surface">' + item.name + '</h3>' +
+                  '<span class="font-mono text-body-md text-on-primary-container tabular-nums">' + item.price + ' SAR للواحد</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="flex items-center justify-between sm:justify-end gap-gutter-md w-full sm:w-auto pt-gutter-sm sm:pt-0 border-t sm:border-t-0 border-outline-variant">' +
+                '<div class="inline-flex items-center rounded bg-surface-container-high border border-outline-variant">' +
+                  '<button type="button" onclick="updateQty(\'' + item.id + '\', 1)" aria-label="زيادة الكمية" class="w-8 h-8 flex items-center justify-center text-on-surface hover:text-accent">+</button>' +
+                  '<span class="w-8 text-center font-mono text-body-md text-on-surface tabular-nums">' + (item.qty || 1) + '</span>' +
+                  '<button type="button" onclick="updateQty(\'' + item.id + '\', -1)" aria-label="إنقاص الكمية" class="w-8 h-8 flex items-center justify-center text-on-surface hover:text-accent">-</button>' +
+                '</div>' +
+                '<span class="font-mono text-title-md text-on-surface tabular-nums min-w-20 text-left">' + lineTotal + ' SAR</span>' +
+                '<button type="button" onclick="removeItem(\'' + item.id + '\')" aria-label="حذف الحساب" class="w-9 h-9 rounded bg-surface-container-high border border-outline-variant text-error hover:border-error flex items-center justify-center">' +
+                  '<span class="material-symbols-outlined text-body-lg" aria-hidden="true">delete</span>' +
+                '</button>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      window.updateQty = function (id, delta) {
+        const idx = cart.findIndex(function (i) { return i.id === id; });
+        if (idx === -1) return;
+        cart[idx].qty = (cart[idx].qty || 1) + delta;
+        if (cart[idx].qty <= 0) {
+          cart.splice(idx, 1);
+        }
+        saveCart();
+        renderCart();
+      };
+
+      window.removeItem = function (id) {
+        cart = cart.filter(function (i) { return i.id !== id; });
+        saveCart();
+        renderCart();
+      };
+
+      window.clearCart = function () {
+        cart = [];
+        saveCart();
+        renderCart();
+      };
+
+      window.addSampleItem = function (id, name, game, platform, price, image) {
+        const existing = cart.find(function (i) { return i.id === id; });
+        if (existing) {
+          existing.qty = (existing.qty || 1) + 1;
+        } else {
+          cart.push({ id: id, name: name, game: game, platform: platform, price: price, qty: 1, image: image });
+        }
+        saveCart();
+        renderCart();
+      };
+
+      function saveOrderToDatabase(orderRecord) {
+        try {
+          const existingOrders = JSON.parse(localStorage.getItem('meshal_orders') || '[]');
+          existingOrders.unshift(orderRecord);
+          localStorage.setItem('meshal_orders', JSON.stringify(existingOrders));
+        } catch (e) {}
+
+        try {
+          fetch(SUPABASE_CONFIG.url + '/rest/v1/orders', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': SUPABASE_CONFIG.anonKey,
+              'Authorization': 'Bearer ' + SUPABASE_CONFIG.anonKey,
+              'Prefer': 'return=representation'
+            },
+            body: JSON.stringify(orderRecord)
+          }).catch(function () {});
+        } catch (e) {}
+      }
+
+      window.handleCheckoutSubmit = function (event) {
+        event.preventDefault();
+        const errEl = document.getElementById('checkout-error');
+        if (errEl) errEl.classList.add('hidden');
+
+        if (cart.length === 0) {
+          if (errEl) {
+            errEl.textContent = 'السلة فارغة، يرجى إضافة حساب واحد على الأقل.';
+            errEl.classList.remove('hidden');
+          }
+          return;
+        }
+
+        const name = document.getElementById('cust-name').value.trim();
+        const phone = document.getElementById('cust-phone').value.trim();
+        const email = document.getElementById('cust-email').value.trim() || 'غير محدد';
+        const payment = document.getElementById('cust-payment').value;
+
+        if (!name || !phone) {
+          if (errEl) {
+            errEl.textContent = 'يرجى إدخال الاسم الكامل ورقم الجوال لإتمام الطلب.';
+            errEl.classList.remove('hidden');
+          }
+          return;
+        }
+
+        const subtotal = cart.reduce(function (sum, item) { return sum + (item.price * (item.qty || 1)); }, 0);
+        const total = subtotal - Math.round(subtotal * discountRate);
+        const orderId = 'MG-2026-' + Math.floor(100000 + Math.random() * 900000);
+
+        const orderRecord = {
+          order_id: orderId,
+          customer_name: name,
+          customer_phone: phone,
+          customer_email: email,
+          payment_method: payment,
+          total_sar: total,
+          items: cart.slice(),
+          status: 'جديد',
+          created_at: new Date().toISOString()
+        };
+
+        saveOrderToDatabase(orderRecord);
+
+        const itemsLines = cart.map(function (i) {
+          return '- ' + i.name + ' (×' + (i.qty || 1) + ') = ' + (i.price * (i.qty || 1)) + ' SAR';
+        }).join('%0A');
+
+        const whatsappText =
+          'طلب جديد — متجر Meshal Games%0A' +
+          'رقم الطلب: ' + orderId + '%0A' +
+          'الاسم: ' + encodeURIComponent(name) + '%0A' +
+          'الجوال: ' + encodeURIComponent(phone) + '%0A' +
+          'البريد: ' + encodeURIComponent(email) + '%0A' +
+          'طريقة الدفع: ' + encodeURIComponent(payment) + '%0A' +
+          'الطلبات:%0A' + itemsLines + '%0A' +
+          'الإجمالي: ' + total + ' SAR';
+
+        document.getElementById('generated-order-id').textContent = orderId;
+        document.getElementById('success-order-meta').textContent = 'العميل: ' + name + ' • الإجمالي: ' + total + ' SAR • الدفع: ' + payment;
+        document.getElementById('open-whatsapp-order-link').href = 'https://wa.me/966531902179?text=' + whatsappText;
+
+        document.getElementById('checkout-view').classList.add('hidden');
+        document.getElementById('order-success-view').classList.remove('hidden');
+        document.getElementById('step-2-pill').classList.remove('bg-surface-container', 'border', 'border-outline-variant', 'text-on-surface-variant');
+        document.getElementById('step-2-pill').classList.add('bg-success', 'text-on-success');
+
+        cart = [];
+        saveCart();
+        renderCart();
+      };
+
+      window.resetToCheckout = function () {
+        document.getElementById('order-success-view').classList.add('hidden');
+        document.getElementById('checkout-view').classList.remove('hidden');
+        document.getElementById('step-2-pill').classList.add('bg-surface-container', 'border', 'border-outline-variant', 'text-on-surface-variant');
+        document.getElementById('step-2-pill').classList.remove('bg-success', 'text-on-success');
+      };
+
+      renderCart();
+    })();
+
+    function loginWithGoogle() {
+      var redirectUrl = window.location.href.split('#')[0];
+      var oauthUrl = 'https://dveehsutgxrlxytvxcnk.supabase.co/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(redirectUrl);
+      window.location.href = oauthUrl;
+    }
+
+    (function checkGoogleSession() {
+      try {
+        var lbl = document.getElementById('header-login-label');
+        var savedUser = localStorage.getItem('meshal_google_user');
+        if (savedUser && lbl) lbl.textContent = savedUser;
+
+        if (window.location.hash && window.location.hash.indexOf('access_token=') !== -1) {
+          var params = new URLSearchParams(window.location.hash.substring(1));
+          var token = params.get('access_token');
+          if (token) {
+            fetch('https://dveehsutgxrlxytvxcnk.supabase.co/auth/v1/user', {
+              headers: {
+                'apikey': 'sb_publishable_xUD7i7RLnyRwgVPwKxcpLw_x-CjjWUb',
+                'Authorization': 'Bearer ' + token
+              }
+            }).then(function (r) { return r.json(); }).then(function (user) {
+              var displayName = (user && user.user_metadata && (user.user_metadata.full_name || user.user_metadata.name)) || (user && user.email ? user.email.split('@')[0] : '');
+              if (displayName) {
+                try { localStorage.setItem('meshal_google_user', displayName); } catch (e) {}
+                if (lbl) lbl.textContent = displayName;
+              }
+            }).catch(function () {});
+          }
+        }
+      } catch (e) {}
+    })();
+
+    var isSignUpMode = false;
+
+    function openLoginModal() {
+      var m = document.getElementById('login-modal');
+      if (m) m.classList.remove('hidden');
+    }
+
+    function closeLoginModal() {
+      var m = document.getElementById('login-modal');
+      if (m) m.classList.add('hidden');
+    }
+
+    function toggleAuthMode() {
+      isSignUpMode = !isSignUpMode;
+      var submitBtn = document.getElementById('login-submit-btn');
+      var toggleBtn = document.getElementById('toggle-auth-mode-btn');
+      var fb = document.getElementById('login-feedback');
+      if (fb) fb.classList.add('hidden');
+      if (submitBtn) submitBtn.textContent = isSignUpMode ? 'إنشاء حساب جديد' : 'دخول بالبريد الإلكتروني';
+      if (toggleBtn) toggleBtn.textContent = isSignUpMode ? 'لديك حساب بالفعل؟ تسجيل الدخول' : 'ليس لديك حساب؟ أنشئ حساباً جديداً';
+    }
+
+    async function handleStoreAuth(event) {
+      event.preventDefault();
+      var email = document.getElementById('login-email').value.trim();
+      var password = document.getElementById('login-password').value;
+      var fb = document.getElementById('login-feedback');
+      fb.classList.remove('hidden');
+      fb.textContent = isSignUpMode ? 'جاري إنشاء الحساب...' : 'جاري تسجيل الدخول...';
+
+      var endpoint = isSignUpMode
+        ? 'https://dveehsutgxrlxytvxcnk.supabase.co/auth/v1/signup'
+        : 'https://dveehsutgxrlxytvxcnk.supabase.co/auth/v1/token?grant_type=password';
+
+      try {
+        var res = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': 'sb_publishable_xUD7i7RLnyRwgVPwKxcpLw_x-CjjWUb'
+          },
+          body: JSON.stringify({ email: email, password: password })
+        });
+        var data = await res.json();
+        if (res.ok && (data.access_token || data.user || data.id)) {
+          var displayName = email.split('@')[0];
+          try { localStorage.setItem('meshal_google_user', displayName); } catch (e) {}
+          var lbl = document.getElementById('header-login-label');
+          if (lbl) lbl.textContent = displayName;
+          fb.textContent = isSignUpMode ? 'تم إنشاء الحساب وتسجيل الدخول بنجاح!' : 'تم تسجيل الدخول بنجاح!';
+          setTimeout(closeLoginModal, 700);
+        } else {
+          fb.textContent = data.msg || data.error_description || 'تحقق من البريد وكلمة المرور (6 أحرف على الأقل).';
+        }
+      } catch (e) {
+        fb.textContent = 'تعذر الاتصال بخادم المصادقة.';
+      }
+    }
+  </script>
+
+  <!-- Storefront Login Modal -->
+  <div id="login-modal" onclick="if(event.target===this)closeLoginModal()" class="hidden fixed inset-0 z-50 bg-background/80 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+    <div class="w-full max-w-md bg-surface-container rounded-md border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between pb-gutter-sm border-b border-outline-variant">
+        <h2 id="login-modal-title" class="font-headline text-title-lg text-on-surface">تسجيل الدخول — Meshal Games</h2>
+        <button type="button" onclick="closeLoginModal()" aria-label="إغلاق" class="w-8 h-8 rounded bg-surface-container-high text-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <button type="button" onclick="loginWithGoogle()" class="w-full py-gutter-sm px-gutter-md rounded bg-surface-container-high border border-outline-variant hover:border-primary text-on-surface font-label text-label-lg flex items-center justify-center gap-gutter-sm transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md text-on-primary-container" aria-hidden="true">account_circle</span>
+        <span>تسجيل الدخول بحساب Google</span>
+      </button>
+
+      <div class="flex items-center gap-gutter-sm">
+        <span class="h-px flex-1 bg-outline-variant"></span>
+        <span class="font-label text-label-sm text-outline">أو بالبريد الإلكتروني</span>
+        <span class="h-px flex-1 bg-outline-variant"></span>
+      </div>
+
+      <form onsubmit="handleStoreAuth(event)" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="login-email" class="font-label text-label-lg text-on-surface">البريد الإلكتروني</label>
+          <input id="login-email" required type="email" placeholder="name@example.com" class="rounded bg-surface-container-high border border-outline-variant text-on-surface px-gutter-md py-gutter-sm font-mono text-body-md">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="login-password" class="font-label text-label-lg text-on-surface">كلمة المرور</label>
+          <input id="login-password" required minlength="6" type="password" placeholder="••••••••" class="rounded bg-surface-container-high border border-outline-variant text-on-surface px-gutter-md py-gutter-sm font-mono text-body-md">
+        </div>
+        <p id="login-feedback" class="hidden font-label text-label-sm text-on-primary-container"></p>
+        <button id="login-submit-btn" type="submit" class="w-full py-gutter-sm rounded bg-primary text-on-primary hover:bg-accent font-label text-label-lg transition-colors duration-state-change">دخول بالبريد الإلكتروني</button>
+      </form>
+
+      <button id="toggle-auth-mode-btn" type="button" onclick="toggleAuthMode()" class="text-center font-label text-label-sm text-on-primary-container hover:underline">ليس لديك حساب؟ أنشئ حساباً جديداً</button>
+
+      <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+        <span class="font-label text-label-sm text-outline">هل أنت مدير المتجر؟</span>
+        <a href="admin.html" class="font-label text-label-sm text-on-primary-container hover:underline">الانتقال إلى لوحة الإدارة</a>
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

@@ -242,8 +242,15 @@
     async function checkOwnerSession() {
       const { data: { user } } = await sb.auth.getUser();
       if (!user) return { ok: false, user: null };
-      const { data: profile } = await sb.from('profiles').select('role').eq('id', user.id).single();
-      if (profile?.role !== 'owner') return { ok: false, user };
+      const { data: profile, error } = await sb.from('profiles').select('role').eq('id', user.id).single();
+      if (error || profile?.role !== 'owner') {
+        return {
+          ok: false,
+          user,
+          email: user.email || '',
+          reason: error ? error.message : `role=${profile?.role || 'none'}`
+        };
+      }
       return { ok: true, user };
     }
 
@@ -930,7 +937,8 @@
       const params = getRoute().params;
       if (params.get('err') === 'unauthorized') {
         const errBox = document.getElementById('login-err');
-        errBox.textContent = 'غير مصرح لهذا الحساب بالوصول إلى لوحة التحكم.';
+        const info = params.get('info') ? ` — [${params.get('info')}]` : '';
+        errBox.textContent = 'غير مصرح لهذا الحساب بالوصول إلى لوحة التحكم.' + info;
         errBox.classList.remove('hidden');
       }
 
@@ -974,7 +982,7 @@
 
     async function viewAdminDashboard() {
       const auth = await checkOwnerSession();
-      if (!auth.ok) { if (auth.user) { await sb.auth.signOut(); navigate('/admin/login?err=unauthorized'); } else { navigate('/admin/login'); } return; }
+      if (!auth.ok) { if (auth.user) { const info = encodeURIComponent(`${auth.email} (${auth.reason})`); await sb.auth.signOut(); navigate(`/admin/login?err=unauthorized&info=${info}`); } else { navigate('/admin/login'); } return; }
 
       const [{ count: totalP }, { count: availP }, { count: hiddenP }, { count: totalC }, { count: totalO }, { data: recent }] = await Promise.all([
         sb.from('products').select('*', { count: 'exact', head: true }),
@@ -1405,9 +1413,13 @@
     }
 
     window.addEventListener('hashchange', router);
-    // Start immediately without blocking on loadPublicSettings()
-    router();
-    loadPublicSettings();
+    (async () => {
+      if (window.location.search.includes('code=')) {
+        await sb.auth.getSession();
+      }
+      router();
+      loadPublicSettings();
+    })();
   </script>
 </body>
 </html>

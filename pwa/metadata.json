@@ -1,6 +1,0 @@
-{
-  "name": "متجر مشعل - Nexus Accounts",
-  "description": "متجر مشعل المتطور لبيع حسابات الألعاب الرقمية الجاهزة",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

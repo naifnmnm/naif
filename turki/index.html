@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TURKI — أفكار كبيرة. إبداع بلا حدود.</title>
+  <meta name="description" content="وكالة TURKI للإبداع الرقمي والتصميم الاستراتيجي وبناء الهويات البصرية والتجارب التفاعلية." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            ar: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+            en: ['"Space Grotesk"', '"Syne"', 'sans-serif'],
+          },
+          colors: {
+            turki: {
+              black: '#0A0A0A',
+              dark: '#141414',
+              white: '#F5F5F2',
+              accent: '#FF4500',
+              muted: '#737373'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      background-color: #0A0A0A;
+      color: #F5F5F2;
+    }
+    body {
+      background-color: #0A0A0A;
+      color: #F5F5F2;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0A0A0A; }
+    ::-webkit-scrollbar-thumb { background: #262626; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #FF4500; }
+
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes marqueeRtl {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+    .animate-marquee-rtl {
+      display: flex;
+      width: max-content;
+      animation: marqueeRtl 28s linear infinite;
+    }
+    .animate-marquee:hover,
+    .animate-marquee-rtl:hover {
+      animation-play-state: paused;
+    }
+    .editorial-grid {
+      background-size: 80px 80px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-[#0A0A0A] text-[#F5F5F2] font-ar antialiased selection:bg-[#FF4500] selection:text-white">
+
+  <!-- Custom Interactive Cursor (Desktop) -->
+  <div id="custom-cursor" class="pointer-events-none fixed top-0 left-0 z-[100] hidden lg:flex items-center justify-center transition-transform duration-150 ease-out" style="transform: translate3d(-100px,-100px,0);">
+    <div id="cursor-circle" class="w-5 h-5 rounded-full bg-[#F5F5F2] mix-blend-difference flex items-center justify-center transition-all duration-300">
+      <span id="cursor-text" class="hidden text-[11px] font-bold tracking-wider uppercase text-center px-2 leading-tight text-white"></span>
+    </div>
+  </div>
+
+  <!-- Cinematic Preloader -->
+  <div id="preloader" class="fixed inset-0 z-[90] bg-[#0A0A0A] flex flex-col justify-between p-6 md:p-12 transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)]">
+    <div class="flex items-center justify-between text-xs uppercase tracking-[0.25em] text-[#737373]">
+      <span>TURKI STUDIO — RIYADH / GLOBAL</span>
+      <span data-i18n="loading_label">تحميل التجربة</span>
+    </div>
+
+    <div class="flex flex-col items-center justify-center gap-8">
+      <div class="scale-125 md:scale-150 text-[#F5F5F2] inline-flex items-center gap-3 select-none" dir="ltr">
+        <svg viewBox="0 0 40 40" fill="none" class="w-8 h-8 shrink-0">
+          <rect x="1" y="1" width="38" height="38" stroke="currentColor" stroke-width="1.5" />
+          <path d="M9 11H31V16H22.5V30H17.5V16H9V11Z" fill="currentColor" />
+          <circle cx="29.5" cy="27.5" r="2.5" fill="#FF4500" />
+        </svg>
+        <svg viewBox="0 0 198 36" fill="none" class="h-10 md:h-12">
+          <path d="M2 4H32V10.5H20.5V32H13.5V10.5H2V4Z" fill="currentColor" />
+          <path d="M40 4H47V20.5C47 24.2 49.4 26.2 53.2 26.2C57 26.2 59.4 24.2 59.4 20.5V4H66.4V20.8C66.4 28.1 61.1 32.6 53.2 32.6C45.3 32.6 40 28.1 40 20.8V4Z" fill="currentColor" />
+          <path d="M77 4H93.5C100.8 4 105.2 7.8 105.2 13.8C105.2 18.2 102.6 21.4 98.2 22.6L106 32H97.6L90.8 23.4H84V32H77V4ZM84 10V17.6H92.8C96.2 17.6 98.1 16.1 98.1 13.8C98.1 11.5 96.2 10 92.8 10H84Z" fill="currentColor" />
+          <path d="M115 4H122V15.6L134.2 4H143.2L129.4 16.8L144 32H134.8L122 18.5V32H115V4Z" fill="currentColor" />
+          <path d="M153 4H160V32H153V4Z" fill="currentColor" />
+          <rect x="171" y="25" width="7" height="7" fill="#FF4500" />
+        </svg>
+      </div>
+      <div class="w-64 md:w-96 h-[2px] bg-white/10 overflow-hidden">
+        <div id="loader-bar" class="h-full bg-[#FF4500] transition-all duration-150" style="width: 15%"></div>
+      </div>
+    </div>
+
+    <div class="flex items-end justify-between">
+      <span class="text-xs text-[#737373] tracking-widest uppercase" data-i18n="loading_sub">الإبداع الرقمي والهوية</span>
+      <span id="loader-percent" class="font-en text-5xl md:text-7xl font-bold tracking-tighter tabular-nums">15%</span>
+    </div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-500 bg-transparent py-6 md:py-8">
+    <div class="max-w-[1440px] mx-auto px-6 md:px-12 flex items-center justify-between">
+      <a href="#hero" class="text-[#F5F5F2] hover:opacity-80 transition-opacity inline-flex items-center gap-3 select-none" dir="ltr" aria-label="TURKI Home">
+        <svg viewBox="0 0 40 40" fill="none" class="w-8 h-8 shrink-0">
+          <rect x="1" y="1" width="38" height="38" stroke="currentColor" stroke-width="1.5" />
+          <path d="M9 11H31V16H22.5V30H17.5V16H9V11Z" fill="currentColor" />
+          <circle cx="29.5" cy="27.5" r="2.5" fill="#FF4500" />
+        </svg>
+        <svg viewBox="0 0 198 36" fill="none" class="h-7 md:h-8">
+          <path d="M2 4H32V10.5H20.5V32H13.5V10.5H2V4Z" fill="currentColor" />
+          <path d="M40 4H47V20.5C47 24.2 49.4 26.2 53.2 26.2C57 26.2 59.4 24.2 59.4 20.5V4H66.4V20.8C66.4 28.1 61.1 32.6 53.2 32.6C45.3 32.6 40 28.1 40 20.8V4Z" fill="currentColor" />
+          <path d="M77 4H93.5C100.8 4 105.2 7.8 105.2 13.8C105.2 18.2 102.6 21.4 98.2 22.6L106 32H97.6L90.8 23.4H84V32H77V4ZM84 10V17.6H92.8C96.2 17.6 98.1 16.1 98.1 13.8C98.1 11.5 96.2 10 92.8 10H84Z" fill="currentColor" />
+          <path d="M115 4H122V15.6L134.2 4H143.2L129.4 16.8L144 32H134.8L122 18.5V32H115V4Z" fill="currentColor" />
+          <path d="M153 4H160V32H153V4Z" fill="currentColor" />
+          <rect x="171" y="25" width="7" height="7" fill="#FF4500" />
+        </svg>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium">
+        <a href="#about" class="group flex items-center gap-2 text-[#F5F5F2]/80 hover:text-white transition-colors">
+          <span class="font-en text-[11px] text-[#FF4500]">01</span>
+          <span data-i18n="nav_about">من نحن</span>
+        </a>
+        <a href="#services" class="group flex items-center gap-2 text-[#F5F5F2]/80 hover:text-white transition-colors">
+          <span class="font-en text-[11px] text-[#FF4500]">02</span>
+          <span data-i18n="nav_services">خدماتنا</span>
+        </a>
+        <a href="#work" class="group flex items-center gap-2 text-[#F5F5F2]/80 hover:text-white transition-colors">
+          <span class="font-en text-[11px] text-[#FF4500]">03</span>
+          <span data-i18n="nav_work">أعمالنا</span>
+        </a>
+        <a href="#studio" class="group flex items-center gap-2 text-[#F5F5F2]/80 hover:text-white transition-colors">
+          <span class="font-en text-[11px] text-[#FF4500]">04</span>
+          <span data-i18n="nav_studio">الاستوديو</span>
+        </a>
+        <a href="#contact" class="group flex items-center gap-2 text-[#F5F5F2]/80 hover:text-white transition-colors">
+          <span class="font-en text-[11px] text-[#FF4500]">05</span>
+          <span data-i18n="nav_contact">تواصل معنا</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-3 md:gap-4">
+        <button id="lang-toggle" class="px-3.5 py-2 rounded-full border border-white/15 hover:border-white/40 text-xs font-semibold tracking-wider flex items-center gap-1.5 transition-all">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5 text-[#FF4500]"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+          <span id="lang-label">EN</span>
+        </button>
+
+        <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#F5F5F2] text-[#0A0A0A] hover:bg-[#FF4500] hover:text-white text-xs md:text-sm font-bold transition-all duration-300">
+          <span data-i18n="cta_start">ابدأ مشروعك</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+
+        <button id="open-menu-btn" class="inline-flex items-center gap-3 px-4 py-2.5 rounded-full border border-white/20 hover:border-[#FF4500] bg-white/5 text-xs font-bold tracking-widest uppercase transition-all">
+          <span class="hidden md:inline" data-i18n="menu_btn">القائمة</span>
+          <div class="flex flex-col gap-1 w-4">
+            <span class="w-full h-[1.5px] bg-current"></span>
+            <span class="w-2/3 h-[1.5px] bg-[#FF4500] self-end"></span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Fullscreen Navigation Drawer -->
+  <div id="fullscreen-menu" class="fixed inset-0 z-[80] bg-[#0A0A0A] text-[#F5F5F2] opacity-0 pointer-events-none transition-all duration-500">
+    <div class="h-full max-w-[1440px] mx-auto px-6 md:px-12 py-8 flex flex-col justify-between">
+      <div class="flex items-center justify-between border-b border-white/10 pb-6">
+        <div class="inline-flex items-center gap-3 select-none" dir="ltr">
+          <svg viewBox="0 0 40 40" fill="none" class="w-8 h-8 shrink-0">
+            <rect x="1" y="1" width="38" height="38" stroke="currentColor" stroke-width="1.5" />
+            <path d="M9 11H31V16H22.5V30H17.5V16H9V11Z" fill="currentColor" />
+            <circle cx="29.5" cy="27.5" r="2.5" fill="#FF4500" />
+          </svg>
+          <span class="font-en font-bold text-2xl tracking-wider">TURKI</span>
+        </div>
+        <button id="close-menu-btn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/20 hover:bg-[#FF4500] hover:border-[#FF4500] text-xs font-bold tracking-widest uppercase transition-all">
+          <span data-i18n="close_btn">إغلاق</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center my-auto py-8">
+        <div class="lg:col-span-7 flex flex-col gap-3 md:gap-4" id="drawer-links">
+          <a href="#about" data-preview="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85" class="drawer-link group flex items-baseline gap-4 md:gap-6 py-2 border-b border-white/5 hover:border-white/25 transition-all">
+            <span class="font-en text-sm md:text-lg font-bold text-[#FF4500]">01</span>
+            <span class="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight" data-i18n="nav_about">من نحن</span>
+          </a>
+          <a href="#services" data-preview="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1200&q=85" class="drawer-link group flex items-baseline gap-4 md:gap-6 py-2 border-b border-white/5 hover:border-white/25 transition-all">
+            <span class="font-en text-sm md:text-lg font-bold text-[#FF4500]">02</span>
+            <span class="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight" data-i18n="nav_services">خدماتنا</span>
+          </a>
+          <a href="#work" data-preview="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=85" class="drawer-link group flex items-baseline gap-4 md:gap-6 py-2 border-b border-white/5 hover:border-white/25 transition-all">
+            <span class="font-en text-sm md:text-lg font-bold text-[#FF4500]">03</span>
+            <span class="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight" data-i18n="nav_work">أعمالنا</span>
+          </a>
+          <a href="#studio" data-preview="https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=1200&q=85" class="drawer-link group flex items-baseline gap-4 md:gap-6 py-2 border-b border-white/5 hover:border-white/25 transition-all">
+            <span class="font-en text-sm md:text-lg font-bold text-[#FF4500]">04</span>
+            <span class="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight" data-i18n="nav_studio">الاستوديو</span>
+          </a>
+          <a href="#contact" data-preview="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1200&q=85" class="drawer-link group flex items-baseline gap-4 md:gap-6 py-2 border-b border-white/5 hover:border-white/25 transition-all">
+            <span class="font-en text-sm md:text-lg font-bold text-[#FF4500]">05</span>
+            <span class="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight" data-i18n="nav_contact">تواصل معنا</span>
+          </a>
+        </div>
+
+        <div class="hidden lg:block lg:col-span-5">
+          <div class="relative aspect-[4/5] rounded-2xl overflow-hidden border border-white/15 bg-[#141414]">
+            <img id="drawer-preview-img" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85" alt="TURKI Preview" class="w-full h-full object-cover transition-all duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-8">
+              <span class="font-en text-xs text-[#FF4500] tracking-widest uppercase mb-2">TURKI STUDIO</span>
+              <p class="text-2xl font-bold" data-i18n="hero_badge">نصمم العلامات التي تقود المستقبل</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#737373]">
+        <div class="flex items-center gap-6 font-en">
+          <a href="#contact" class="drawer-close-on-click hover:text-white">INSTAGRAM</a>
+          <a href="#contact" class="drawer-close-on-click hover:text-white">BEHANCE</a>
+          <a href="#contact" class="drawer-close-on-click hover:text-white">LINKEDIN</a>
+          <a href="#contact" class="drawer-close-on-click hover:text-white">X / TWITTER</a>
+        </div>
+        <span class="font-en">HELLO@TURKI.STUDIO</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 01: CINEMATIC HERO -->
+  <section id="hero" class="relative min-h-screen flex flex-col justify-between pt-32 pb-10 px-6 md:px-12 overflow-hidden editorial-grid">
+    <div id="hero-parallax" class="absolute inset-0 pointer-events-none opacity-35">
+      <img src="https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead?auto=format&fit=crop&w=2000&q=85" alt="TURKI Creative Visual" class="w-full h-[115%] object-cover grayscale contrast-125" />
+      <div class="absolute inset-0 bg-gradient-to-b from-[#0A0A0A] via-[#0A0A0A]/65 to-[#0A0A0A]"></div>
+    </div>
+
+    <div class="relative z-10 max-w-[1440px] w-full mx-auto flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6 text-xs uppercase tracking-[0.2em] text-[#A3A3A3]">
+      <div class="flex items-center gap-3">
+        <span class="w-2 h-2 rounded-full bg-[#FF4500] animate-pulse"></span>
+        <span data-i18n="hero_top_tag">وكالة الإبداع الرقمي والتصميم الاستراتيجي</span>
+      </div>
+      <div class="font-en">EST. 2026 — RIYADH / GLOBAL</div>
+    </div>
+
+    <div class="relative z-10 max-w-[1440px] w-full mx-auto my-auto py-12">
+      <div class="mb-8 inline-flex items-center gap-3 px-4 py-1.5 rounded-full border border-white/15 bg-white/5 backdrop-blur-md">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5 text-[#FF4500]"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+        <span class="text-xs font-medium tracking-wide" data-i18n="hero_badge">نصمم العلامات التي تقود المستقبل</span>
+      </div>
+
+      <h1 class="text-5xl sm:text-7xl md:text-8xl lg:text-[7.2rem] font-bold tracking-tight leading-[1.04]">
+        <span class="block" data-i18n="hero_line1">أفكار كبيرة.</span>
+        <span class="block text-white/90" data-i18n="hero_line2">إبداع بلا حدود.</span>
+        <span class="inline-flex items-center gap-4 text-[#FF4500] font-en tracking-tighter mt-2">TURKI.</span>
+      </h1>
+
+      <div class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <p class="lg:col-span-5 text-base md:text-lg text-[#A3A3A3] leading-relaxed" data-i18n="hero_desc">
+          في TURKI، نمزج بين الجرأة الفنية، الهندسة الرقمية المتقنة، والاستراتيجية العميقة لبناء مواقع وهويات تجارية تترك أثراً لا يُمحى.
+        </p>
+
+        <div class="lg:col-span-7 flex flex-wrap items-center lg:justify-end gap-4">
+          <a href="#contact" data-cursor="ابدأ الآن" class="cursor-hover group inline-flex items-center gap-4 px-8 py-4 rounded-full bg-[#FF4500] hover:bg-[#F5F5F2] text-white hover:text-[#0A0A0A] font-bold text-sm md:text-base transition-all duration-300">
+            <span data-i18n="hero_cta1">ابدأ مشروعاً جديداً</span>
+            <span class="w-8 h-8 rounded-full bg-black/20 group-hover:bg-black/10 flex items-center justify-center transition-transform group-hover:rotate-45">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+            </span>
+          </a>
+
+          <a href="#work" class="inline-flex items-center gap-3 px-8 py-4 rounded-full border border-white/20 hover:border-white text-sm md:text-base font-semibold transition-all">
+            <span data-i18n="hero_cta2">استكشف أعمالنا</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative z-10 max-w-[1440px] w-full mx-auto flex items-end justify-between gap-6 pt-6 border-t border-white/10">
+      <a href="#about" class="inline-flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-[#A3A3A3] hover:text-white transition-colors">
+        <span class="w-6 h-10 rounded-full border border-white/25 flex items-start justify-center p-1.5">
+          <span class="w-1 h-2 rounded-full bg-[#FF4500] animate-bounce"></span>
+        </span>
+        <span data-i18n="scroll_hint">مرر للاستكشاف</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8 text-xs text-[#A3A3A3]">
+        <div>
+          <span class="block font-en text-white text-lg font-bold">48+</span>
+          <span data-i18n="stat_projects">مشروع رقمي منجز</span>
+        </div>
+        <div class="w-[1px] h-8 bg-white/15"></div>
+        <div>
+          <span class="block font-en text-white text-lg font-bold">14</span>
+          <span data-i18n="stat_awards">جائزة وتكريم دولي</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kinetic Marquee Ticker -->
+  <div class="border-y border-white/10 bg-[#111111] py-5 overflow-hidden select-none">
+    <div id="marquee-track" class="animate-marquee-rtl">
+      <div class="flex items-center gap-10 px-5 whitespace-nowrap">
+        <span class="text-xl md:text-2xl font-bold tracking-tight" data-i18n="srv1_title">الاستراتيجية الإبداعية</span>
+        <span class="text-[#FF4500] text-xl">✦</span>
+        <span class="text-xl md:text-2xl font-bold tracking-tight text-white/60" data-i18n="srv2_title">تصميم التجارب الرقمية</span>
+        <span class="text-[#FF4500] text-xl">✦</span>
+        <span class="text-xl md:text-2xl font-bold tracking-tight" data-i18n="srv4_title">بناء الهوية التجارية</span>
+        <span class="text-[#FF4500] text-xl">✦</span>
+        <span class="text-xl md:text-2xl font-bold tracking-tight text-white/60" data-i18n="srv5_title">التقنية والذكاء الاصطناعي</span>
+        <span class="text-[#FF4500] text-xl">✦</span>
+        <span class="font-en text-xl md:text-2xl font-bold tracking-tight text-[#FF4500]">TURKI STUDIO</span>
+        <span class="text-[#FF4500] text-xl">✦</span>
+      </div>
+      <div class="flex items-center gap-10 px-5 whitespace-nowrap">
+        <span class="text-xl md:text-2xl font-bold tracking-tight" data-i18n="srv1_title">الاستراتيجية الإبداعية</span>
+        <span class="text-[#FF4500] text-xl">✦</span>
+        <span class="text-xl md:text-2xl font-bold tracking-tight text-white/60" data-i18n="srv2_title">تصميم التجارب الرقمية</span>
+        <span class="text-[#FF4500] text-xl">✦</span>
+        <span class="text-xl md:text-2xl font-bold tracking-tight" data-i18n="srv4_title">بناء الهوية التجارية</span>
+        <span class="text-[#FF4500] text-xl">✦</span>
+        <span class="text-xl md:text-2xl font-bold tracking-tight text-white/60" data-i18n="srv5_title">التقنية والذكاء الاصطناعي</span>
+        <span class="text-[#FF4500] text-xl">✦</span>
+        <span class="font-en text-xl md:text-2xl font-bold tracking-tight text-[#FF4500]">TURKI STUDIO</span>
+        <span class="text-[#FF4500] text-xl">✦</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 03: ABOUT TURKI -->
+  <section id="about" class="bg-[#F5F5F2] text-[#0A0A0A] py-24 md:py-36 px-6 md:px-12 relative">
+    <div class="max-w-[1440px] mx-auto reveal-up">
+      <div class="flex items-center justify-between border-b border-black/15 pb-6 mb-16">
+        <span class="font-en text-xs font-bold tracking-[0.25em] uppercase text-[#FF4500]">
+          01 — <span data-i18n="nav_about">من نحن</span>
+        </span>
+        <span class="font-en text-xs font-semibold uppercase tracking-widest text-black/50">TURKI CREATIVE AGENCY</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div class="lg:col-span-8">
+          <h2 class="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight leading-[1.08]" data-i18n="about_heading">
+            نحوّل الأفكار إلى تجارب استثنائية.
+          </h2>
+        </div>
+
+        <div class="lg:col-span-4 lg:pt-4 flex flex-col justify-between gap-8">
+          <p class="text-base md:text-lg text-black/75 leading-relaxed" data-i18n="about_desc">
+            TURKI هي وكالة تصميم وإبداع رقمي مستقلة تعمل عند تقاطع الفن والتقنية. نساعد الشركات الطموحة والعلامات الرائدة على إعادة تعريف حضورها الرقمي بلغة بصرية جريئة تتجاوز المألوف.
+          </p>
+
+          <div class="grid grid-cols-2 gap-6 pt-6 border-t border-black/15">
+            <div>
+              <span class="block font-en text-4xl md:text-5xl font-bold tracking-tighter">99%</span>
+              <span class="text-xs font-semibold text-black/60 mt-1 block" data-i18n="about_stat1">رضا الشركاء والعملاء</span>
+            </div>
+            <div>
+              <span class="block font-en text-4xl md:text-5xl font-bold tracking-tighter text-[#FF4500]">100%</span>
+              <span class="text-xs font-semibold text-black/60 mt-1 block" data-i18n="about_stat2">تصميم مخصص بدون قوالب</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-20 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-7 group overflow-hidden rounded-2xl bg-black">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=85" alt="TURKI Workspace" class="w-full aspect-[16/10] object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" />
+        </div>
+
+        <div class="md:col-span-5 flex flex-col gap-6">
+          <div class="overflow-hidden rounded-2xl bg-black">
+            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=85" alt="TURKI Art Direction" class="w-full aspect-[4/3] object-cover hover:scale-105 transition-transform duration-700" />
+          </div>
+          <div class="p-8 rounded-2xl bg-[#0A0A0A] text-[#F5F5F2]">
+            <span class="font-en text-xs text-[#FF4500] tracking-widest uppercase" data-i18n="phil_label">فلسفة التصميم</span>
+            <p class="mt-3 text-lg md:text-xl font-medium leading-relaxed" data-i18n="phil_quote">
+              «البساطة الفاخرة ليست غياب العناصر، بل حضور كل عنصر في مكانه الدقيق لخدمة المعنى والحركة.»
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 04: NUMBERED SERVICES -->
+  <section id="services" class="bg-[#0A0A0A] text-[#F5F5F2] py-24 md:py-36 px-6 md:px-12">
+    <div class="max-w-[1440px] mx-auto reveal-up">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/15 pb-10 mb-14">
+        <div>
+          <span class="font-en text-xs font-bold tracking-[0.25em] uppercase text-[#FF4500] block mb-4">
+            02 — <span data-i18n="nav_services">خدماتنا</span>
+          </span>
+          <h2 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight" data-i18n="services_heading">قدرات إبداعية متكاملة.</h2>
+        </div>
+        <p class="max-w-md text-sm md:text-base text-[#A3A3A3]" data-i18n="services_sub">
+          نغطي دورة حياة العلامة الرقمية بالكامل من التأسيس الاستراتيجي وحتى الإطلاق الهندسي والنمو.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div id="services-list" class="lg:col-span-7 divide-y divide-white/10 border-y border-white/10"></div>
+
+        <div class="lg:col-span-5 lg:sticky lg:top-28">
+          <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-[#141414]">
+            <img id="service-preview-img" src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=85" alt="Service Preview" class="w-full aspect-[4/4.5] object-cover transition-all duration-700" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span id="service-preview-num" class="px-3 py-1 rounded-full bg-[#FF4500] text-white font-en text-xs font-bold">01 / 06</span>
+                <span class="font-en text-xs tracking-widest text-white/70">TURKI LABS</span>
+              </div>
+              <div>
+                <h4 id="service-preview-title" class="text-2xl md:text-3xl font-bold mb-2">الاستراتيجية الإبداعية</h4>
+                <p id="service-preview-desc" class="text-sm text-white/75 leading-relaxed">نحدد جوهر العلامة التجارية، تموضعها في السوق، وصوتها الفريد لصناعة ميزة تنافسية مستدامة.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 05: SELECTED WORK -->
+  <section id="work" class="bg-[#0A0A0A] text-[#F5F5F2] py-24 md:py-36 px-6 md:px-12 border-t border-white/10">
+    <div class="max-w-[1440px] mx-auto reveal-up">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16">
+        <div>
+          <span class="font-en text-xs font-bold tracking-[0.25em] uppercase text-[#FF4500] block mb-4">
+            03 — <span data-i18n="nav_work">أعمالنا</span>
+          </span>
+          <h2 class="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight" data-i18n="work_heading">أعمال تصنع الفارق.</h2>
+        </div>
+
+        <div id="work-filters" class="flex flex-wrap gap-2">
+          <button data-cat="all" class="filter-btn px-5 py-2.5 rounded-full text-xs font-bold bg-[#F5F5F2] text-[#0A0A0A]" data-i18n="filter_all">الكل (04)</button>
+          <button data-cat="web" class="filter-btn px-5 py-2.5 rounded-full text-xs font-bold bg-white/5 text-[#A3A3A3] hover:text-white border border-white/10" data-i18n="filter_web">تجارب الويب</button>
+          <button data-cat="brand" class="filter-btn px-5 py-2.5 rounded-full text-xs font-bold bg-white/5 text-[#A3A3A3] hover:text-white border border-white/10" data-i18n="filter_brand">الهوية البصرية</button>
+          <button data-cat="ai" class="filter-btn px-5 py-2.5 rounded-full text-xs font-bold bg-white/5 text-[#A3A3A3] hover:text-white border border-white/10" data-i18n="filter_ai">الذكاء الاصطناعي</button>
+        </div>
+      </div>
+
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12"></div>
+    </div>
+  </section>
+
+  <!-- Independent Case Study Overlay -->
+  <div id="case-modal" class="fixed inset-0 z-[85] bg-[#0A0A0A] text-[#F5F5F2] overflow-y-auto hidden">
+    <div class="sticky top-0 z-20 bg-[#0A0A0A]/90 backdrop-blur-xl border-b border-white/10 px-6 md:px-12 py-5 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <span class="font-en font-bold text-xl tracking-wider">TURKI</span>
+        <span class="text-white/30">/</span>
+        <span id="modal-top-title" class="text-xs md:text-sm font-bold text-[#FF4500]"></span>
+      </div>
+      <button id="close-modal-btn" class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#F5F5F2] text-[#0A0A0A] hover:bg-[#FF4500] hover:text-white text-xs font-bold transition-colors">
+        <span data-i18n="back_work">العودة للأعمال</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="modal-body" class="max-w-[1320px] mx-auto px-6 md:px-12 py-12 md:py-20"></div>
+  </div>
+
+  <!-- SECTION 06: TURKI STUDIO -->
+  <section id="studio" class="bg-[#F5F5F2] text-[#0A0A0A] py-24 md:py-36 px-6 md:px-12">
+    <div class="max-w-[1440px] mx-auto reveal-up">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-black/15 pb-10 mb-16">
+        <div>
+          <span class="font-en text-xs font-bold tracking-[0.25em] uppercase text-[#FF4500] block mb-4">
+            04 — <span data-i18n="nav_studio">الاستوديو</span>
+          </span>
+          <h2 class="text-4xl sm:text-6xl font-bold tracking-tight" data-i18n="studio_heading">منهجية العمل ونظام التصميم.</h2>
+        </div>
+        <p class="max-w-md text-sm md:text-base text-black/70" data-i18n="studio_sub">
+          نجمع بين التفكير التصميمي المنضبط وأحدث تقنيات الويب لبناء أنظمة رقمية قابلة للتوسع.
+        </p>
+      </div>
+
+      <div id="studio-phases" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-20"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-6 p-8 md:p-10 rounded-3xl bg-[#0A0A0A] text-[#F5F5F2]">
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-en text-xs tracking-widest uppercase text-[#FF4500]" data-i18n="color_arch">النظام اللوني للعلامة</span>
+            <span id="copy-feedback" class="text-xs text-white/50" data-i18n="click_copy">انقر لنسخ الكود</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <button data-hex="#0A0A0A" style="background-color:#0A0A0A" class="swatch-btn p-4 rounded-2xl border border-white/15 h-36 flex flex-col justify-between text-start text-white hover:-translate-y-1 transition-transform">
+              <span class="font-en text-xs font-bold">#0A0A0A</span>
+              <span class="font-en text-[11px] opacity-80">Obsidian Black</span>
+            </button>
+            <button data-hex="#F5F5F2" style="background-color:#F5F5F2" class="swatch-btn p-4 rounded-2xl border border-white/15 h-36 flex flex-col justify-between text-start text-[#0A0A0A] hover:-translate-y-1 transition-transform">
+              <span class="font-en text-xs font-bold">#F5F5F2</span>
+              <span class="font-en text-[11px] opacity-80">Gallery White</span>
+            </button>
+            <button data-hex="#FF4500" style="background-color:#FF4500" class="swatch-btn p-4 rounded-2xl border border-white/15 h-36 flex flex-col justify-between text-start text-white hover:-translate-y-1 transition-transform">
+              <span class="font-en text-xs font-bold">#FF4500</span>
+              <span class="font-en text-[11px] opacity-80">Signal Vermilion</span>
+            </button>
+            <button data-hex="#141414" style="background-color:#141414" class="swatch-btn p-4 rounded-2xl border border-white/15 h-36 flex flex-col justify-between text-start text-white hover:-translate-y-1 transition-transform">
+              <span class="font-en text-xs font-bold">#141414</span>
+              <span class="font-en text-[11px] opacity-80">Graphite Slate</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 p-8 md:p-10 rounded-3xl bg-white border border-black/10 flex flex-col justify-between gap-8">
+          <div>
+            <span class="font-en text-xs tracking-widest uppercase text-[#FF4500] font-bold" data-i18n="typo_stack">الخطوط والتقنيات المعتمدة</span>
+            <div class="mt-4 flex flex-wrap items-baseline justify-between gap-4 border-b border-black/10 pb-6">
+              <div>
+                <p class="text-3xl md:text-4xl font-bold">IBM Plex Sans Arabic</p>
+                <p class="font-en text-lg text-black/60">Space Grotesk / Syne Display</p>
+              </div>
+              <span class="font-en text-5xl font-bold tracking-tighter">Aa — أب</span>
+            </div>
+          </div>
+
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-black/50 block mb-3" data-i18n="core_stack">التقنيات الهندسية المستخدمة</span>
+            <div class="flex flex-wrap gap-2 font-en text-xs font-bold">
+              <span class="px-4 py-2 rounded-full bg-[#F5F5F2] border border-black/10">React 18</span>
+              <span class="px-4 py-2 rounded-full bg-[#F5F5F2] border border-black/10">Next.js</span>
+              <span class="px-4 py-2 rounded-full bg-[#F5F5F2] border border-black/10">TypeScript</span>
+              <span class="px-4 py-2 rounded-full bg-[#F5F5F2] border border-black/10">Tailwind CSS</span>
+              <span class="px-4 py-2 rounded-full bg-[#F5F5F2] border border-black/10">GSAP Motion</span>
+              <span class="px-4 py-2 rounded-full bg-[#F5F5F2] border border-black/10">WebGL / Three.js</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 07: CLIENT TESTIMONIALS -->
+  <section class="bg-[#0A0A0A] text-[#F5F5F2] py-24 md:py-32 px-6 md:px-12 border-t border-white/10">
+    <div class="max-w-[1200px] mx-auto reveal-up">
+      <div class="flex items-center justify-between mb-12">
+        <span class="font-en text-xs font-bold tracking-[0.25em] uppercase text-[#FF4500]">
+          05 — <span data-i18n="testimonials_tag">آراء العملاء</span>
+        </span>
+        <div class="flex items-center gap-3">
+          <button id="prev-testimonial" class="w-11 h-11 rounded-full border border-white/20 hover:border-[#FF4500] flex items-center justify-center transition-colors" aria-label="Previous">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <button id="next-testimonial" class="w-11 h-11 rounded-full border border-white/20 hover:border-[#FF4500] flex items-center justify-center transition-colors" aria-label="Next">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="min-h-[240px] flex flex-col justify-between">
+        <blockquote id="testimonial-quote" class="text-2xl sm:text-4xl md:text-5xl font-bold leading-snug tracking-tight"></blockquote>
+        <div class="mt-10 pt-8 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p id="testimonial-author" class="text-lg font-bold"></p>
+            <p id="testimonial-role" class="text-sm text-[#A3A3A3]"></p>
+          </div>
+          <div id="testimonial-dots" class="flex items-center gap-2"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 08: FAQ ACCORDION -->
+  <section class="bg-[#0A0A0A] text-[#F5F5F2] py-20 md:py-28 px-6 md:px-12 border-t border-white/10">
+    <div class="max-w-[1100px] mx-auto reveal-up">
+      <div class="mb-12">
+        <span class="font-en text-xs font-bold tracking-[0.25em] uppercase text-[#FF4500] block mb-3">
+          06 — <span data-i18n="faq_tag">الأسئلة الشائعة</span>
+        </span>
+        <h2 class="text-3xl sm:text-5xl font-bold tracking-tight" data-i18n="faq_heading">إجابات واضحة قبل أن نبدأ.</h2>
+      </div>
+      <div id="faq-list" class="divide-y divide-white/10 border-y border-white/10"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 09: CONTACT & MONUMENTAL FOOTER -->
+  <section id="contact" class="bg-[#F5F5F2] text-[#0A0A0A] pt-24 md:pt-36 pb-12 px-6 md:px-12">
+    <div class="max-w-[1440px] mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 pb-20 border-b border-black/15">
+        <div class="lg:col-span-6 flex flex-col justify-between">
+          <div>
+            <span class="font-en text-xs font-bold tracking-[0.25em] uppercase text-[#FF4500] block mb-5">
+              07 — <span data-i18n="nav_contact">تواصل معنا</span>
+            </span>
+            <h2 class="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-[1.06]" data-i18n="contact_heading">
+              لديك فكرة كبيرة؟ دعنا نحولها إلى واقع.
+            </h2>
+            <p class="mt-6 text-base md:text-lg text-black/70 max-w-lg leading-relaxed" data-i18n="contact_sub">
+              شاركنا تفاصيل مشروعك القادم وسيتواصل معك فريق TURKI الاستراتيجي لوضع تصور متكامل.
+            </p>
+          </div>
+
+          <div class="mt-12 space-y-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-black/50 block" data-i18n="direct_email">البريد المباشر</span>
+              <a href="mailto:hello@turki.studio" class="font-en text-2xl md:text-3xl font-bold hover:text-[#FF4500] transition-colors">hello@turki.studio</a>
+            </div>
+            <div class="flex flex-wrap gap-6 pt-2 text-xs font-en font-bold tracking-widest">
+              <a href="#hero" class="hover:text-[#FF4500] transition-colors">INSTAGRAM ↗</a>
+              <a href="#hero" class="hover:text-[#FF4500] transition-colors">BEHANCE ↗</a>
+              <a href="#hero" class="hover:text-[#FF4500] transition-colors">DRIBBBLE ↗</a>
+              <a href="#hero" class="hover:text-[#FF4500] transition-colors">LINKEDIN ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="p-8 md:p-12 rounded-3xl bg-[#0A0A0A] text-[#F5F5F2]">
+            <form id="contact-form" class="space-y-6">
+              <input type="text" name="website_url" id="honeypot" class="hidden" tabindex="-1" autocomplete="off" />
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-white/60 mb-2" data-i18n="form_name">الاسم الكامل *</label>
+                  <input type="text" required id="input-name" placeholder="أدخل اسمك" class="w-full px-4 py-3.5 rounded-xl bg-white/5 border border-white/15 focus:border-[#FF4500] outline-none text-sm transition-colors" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-white/60 mb-2" data-i18n="form_email">البريد الإلكتروني *</label>
+                  <input type="email" required id="input-email" placeholder="name@company.com" class="w-full px-4 py-3.5 rounded-xl bg-white/5 border border-white/15 focus:border-[#FF4500] outline-none text-sm transition-colors" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-white/60 mb-2" data-i18n="form_type">نوع المشروع</label>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="project-type-btns">
+                  <button type="button" data-type="web" class="type-btn py-3 px-3 rounded-xl text-xs font-bold border bg-[#FF4500] border-[#FF4500] text-white" data-i18n="type_web">موقع وتجربة رقمية</button>
+                  <button type="button" data-type="brand" class="type-btn py-3 px-3 rounded-xl text-xs font-bold border bg-white/5 border-white/10 text-white/75" data-i18n="type_brand">هوية تجارية</button>
+                  <button type="button" data-type="ai" class="type-btn py-3 px-3 rounded-xl text-xs font-bold border bg-white/5 border-white/10 text-white/75" data-i18n="type_ai">ذكاء اصطناعي وتقنية</button>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-white/60 mb-2" data-i18n="form_details">تفاصيل المشروع</label>
+                <textarea rows="4" required id="input-details" placeholder="حدثنا عن أهدافك، الجدول الزمني، ورؤيتك للمشروع..." class="w-full px-4 py-3.5 rounded-xl bg-white/5 border border-white/15 focus:border-[#FF4500] outline-none text-sm transition-colors resize-none"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-4 rounded-full bg-[#F5F5F2] text-[#0A0A0A] hover:bg-[#FF4500] hover:text-white font-bold text-sm flex items-center justify-center gap-3 transition-all duration-300">
+                <span data-i18n="form_submit">إرسال طلب المشروع</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+              </button>
+            </form>
+
+            <div id="form-success" class="hidden py-16 text-center space-y-5">
+              <div class="w-16 h-16 rounded-full bg-[#FF4500] text-white flex items-center justify-center mx-auto">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="w-8 h-8"><path d="M20 6L9 17l-5-5"/></svg>
+              </div>
+              <h3 class="text-3xl font-bold" data-i18n="success_title">تم استلام طلبك بنجاح</h3>
+              <p class="text-[#A3A3A3] max-w-md mx-auto" data-i18n="success_desc">شكراً لتواصلك مع وكالة TURKI. سيقوم فريقنا بمراجعة تفاصيل مشروعك والرد عليك خلال 24 ساعة.</p>
+              <button id="reset-form-btn" class="px-6 py-3 rounded-full border border-white/20 text-xs font-bold hover:border-white" data-i18n="send_another">إرسال طلب آخر</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Monumental Brand Signature Footer -->
+      <div class="pt-12 flex flex-col gap-10">
+        <div class="w-full flex items-center justify-center py-4 overflow-hidden" dir="ltr">
+          <svg viewBox="0 0 198 36" fill="none" class="w-full max-w-[920px] h-auto text-[#0A0A0A]" aria-label="TURKI">
+            <path d="M2 4H32V10.5H20.5V32H13.5V10.5H2V4Z" fill="currentColor" />
+            <path d="M40 4H47V20.5C47 24.2 49.4 26.2 53.2 26.2C57 26.2 59.4 24.2 59.4 20.5V4H66.4V20.8C66.4 28.1 61.1 32.6 53.2 32.6C45.3 32.6 40 28.1 40 20.8V4Z" fill="currentColor" />
+            <path d="M77 4H93.5C100.8 4 105.2 7.8 105.2 13.8C105.2 18.2 102.6 21.4 98.2 22.6L106 32H97.6L90.8 23.4H84V32H77V4ZM84 10V17.6H92.8C96.2 17.6 98.1 16.1 98.1 13.8C98.1 11.5 96.2 10 92.8 10H84Z" fill="currentColor" />
+            <path d="M115 4H122V15.6L134.2 4H143.2L129.4 16.8L144 32H134.8L122 18.5V32H115V4Z" fill="currentColor" />
+            <path d="M153 4H160V32H153V4Z" fill="currentColor" />
+            <rect x="171" y="25" width="7" height="7" fill="#FF4500" />
+          </svg>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-semibold text-black/60 border-t border-black/15 pt-6">
+          <span>© 2026 TURKI CREATIVE STUDIO. <span data-i18n="rights">جميع الحقوق محفوظة.</span></span>
+          <a href="#hero" class="hover:text-black transition-colors" data-i18n="back_top">العودة للأعلى ↑</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function() {
+      let lang = 'ar';
+      let activeService = 0;
+      let selectedCategory = 'all';
+      let testimonialIdx = 0;
+      let openFaq = 0;
+
+      const I18N = {
+        ar: {
+          loading_label: 'تحميل التجربة',
+          loading_sub: 'الإبداع الرقمي والهوية',
+          nav_about: 'من نحن',
+          nav_services: 'خدماتنا',
+          nav_work: 'أعمالنا',
+          nav_studio: 'الاستوديو',
+          nav_contact: 'تواصل معنا',
+          cta_start: 'ابدأ مشروعك',
+          menu_btn: 'القائمة',
+          close_btn: 'إغلاق',
+          hero_top_tag: 'وكالة الإبداع الرقمي والتصميم الاستراتيجي',
+          hero_badge: 'نصمم العلامات التي تقود المستقبل',
+          hero_line1: 'أفكار كبيرة.',
+          hero_line2: 'إبداع بلا حدود.',
+          hero_desc: 'في TURKI، نمزج بين الجرأة الفنية، الهندسة الرقمية المتقنة، والاستراتيجية العميقة لبناء مواقع وهويات تجارية تترك أثراً لا يُمحى.',
+          hero_cta1: 'ابدأ مشروعاً جديداً',
+          hero_cta2: 'استكشف أعمالنا',
+          scroll_hint: 'مرر للاستكشاف',
+          stat_projects: 'مشروع رقمي منجز',
+          stat_awards: 'جائزة وتكريم دولي',
+          srv1_title: 'الاستراتيجية الإبداعية',
+          srv2_title: 'تصميم التجارب الرقمية',
+          srv4_title: 'بناء الهوية التجارية',
+          srv5_title: 'التقنية والذكاء الاصطناعي',
+          about_heading: 'نحوّل الأفكار إلى تجارب استثنائية.',
+          about_desc: 'TURKI هي وكالة تصميم وإبداع رقمي مستقلة تعمل عند تقاطع الفن والتقنية. نساعد الشركات الطموحة والعلامات الرائدة على إعادة تعريف حضورها الرقمي بلغة بصرية جريئة تتجاوز المألوف.',
+          about_stat1: 'رضا الشركاء والعملاء',
+          about_stat2: 'تصميم مخصص بدون قوالب',
+          phil_label: 'فلسفة التصميم',
+          phil_quote: '«البساطة الفاخرة ليست غياب العناصر، بل حضور كل عنصر في مكانه الدقيق لخدمة المعنى والحركة.»',
+          services_heading: 'قدرات إبداعية متكاملة.',
+          services_sub: 'نغطي دورة حياة العلامة الرقمية بالكامل من التأسيس الاستراتيجي وحتى الإطلاق الهندسي والنمو.',
+          work_heading: 'أعمال تصنع الفارق.',
+          filter_all: 'الكل (04)',
+          filter_web: 'تجارب الويب',
+          filter_brand: 'الهوية البصرية',
+          filter_ai: 'الذكاء الاصطناعي',
+          back_work: 'العودة للأعمال',
+          studio_heading: 'منهجية العمل ونظام التصميم.',
+          studio_sub: 'نجمع بين التفكير التصميمي المنضبط وأحدث تقنيات الويب لبناء أنظمة رقمية قابلة للتوسع.',
+          color_arch: 'النظام اللوني للعلامة',
+          click_copy: 'انقر لنسخ الكود',
+          typo_stack: 'الخطوط والتقنيات المعتمدة',
+          core_stack: 'التقنيات الهندسية المستخدمة',
+          testimonials_tag: 'آراء العملاء',
+          faq_tag: 'الأسئلة الشائعة',
+          faq_heading: 'إجابات واضحة قبل أن نبدأ.',
+          contact_heading: 'لديك فكرة كبيرة؟ دعنا نحولها إلى واقع.',
+          contact_sub: 'شاركنا تفاصيل مشروعك القادم وسيتواصل معك فريق TURKI الاستراتيجي لوضع تصور متكامل.',
+          direct_email: 'البريد المباشر',
+          form_name: 'الاسم الكامل *',
+          form_email: 'البريد الإلكتروني *',
+          form_type: 'نوع المشروع',
+          type_web: 'موقع وتجربة رقمية',
+          type_brand: 'هوية تجارية',
+          type_ai: 'ذكاء اصطناعي وتقنية',
+          form_details: 'تفاصيل المشروع',
+          form_submit: 'إرسال طلب المشروع',
+          success_title: 'تم استلام طلبك بنجاح',
+          success_desc: 'شكراً لتواصلك مع وكالة TURKI. سيقوم فريقنا بمراجعة تفاصيل مشروعك والرد عليك خلال 24 ساعة.',
+          send_another: 'إرسال طلب آخر',
+          rights: 'جميع الحقوق محفوظة.',
+          back_top: 'العودة للأعلى ↑'
+        },
+        en: {
+          loading_label: 'LOADING EXPERIENCE',
+          loading_sub: 'DIGITAL CRAFT & IDENTITY',
+          nav_about: 'About Us',
+          nav_services: 'Services',
+          nav_work: 'Selected Work',
+          nav_studio: 'The Studio',
+          nav_contact: 'Contact',
+          cta_start: 'Start a Project',
+          menu_btn: 'MENU',
+          close_btn: 'CLOSE',
+          hero_top_tag: 'DIGITAL CREATIVE & STRATEGIC DESIGN AGENCY',
+          hero_badge: 'ARCHITECTING CATEGORY-DEFINING BRANDS',
+          hero_line1: 'BIG IDEAS.',
+          hero_line2: 'BOUNDLESS CRAFT.',
+          hero_desc: 'At TURKI, we fuse audacious art direction, precision digital engineering, and sharp strategy to build websites and brands that command attention.',
+          hero_cta1: 'Start a New Project',
+          hero_cta2: 'Explore Selected Work',
+          scroll_hint: 'SCROLL TO EXPLORE',
+          stat_projects: 'Digital Flagships',
+          stat_awards: 'Global Design Honors',
+          srv1_title: 'CREATIVE STRATEGY',
+          srv2_title: 'DIGITAL EXPERIENCES',
+          srv4_title: 'BRAND IDENTITY',
+          srv5_title: 'AI & ENGINEERING',
+          about_heading: 'We transform ambitious ideas into extraordinary experiences.',
+          about_desc: 'TURKI is an independent digital design and creative agency operating at the intersection of art and technology. We partner with visionary leaders to redefine their digital presence with bold visual authority.',
+          about_stat1: 'Client Retention & Trust',
+          about_stat2: 'Bespoke Craft, Zero Templates',
+          phil_label: 'DESIGN PHILOSOPHY',
+          phil_quote: '“Restrained luxury is not the absence of elements—it is every element placed with surgical purpose to serve meaning and motion.”',
+          services_heading: 'End-to-end creative mastery.',
+          services_sub: 'We architect the complete digital brand lifecycle from foundational strategy to engineering launch and growth.',
+          work_heading: 'Work that moves culture.',
+          filter_all: 'All (04)',
+          filter_web: 'Web Flagships',
+          filter_brand: 'Brand Identity',
+          filter_ai: 'AI Systems',
+          back_work: 'BACK TO WORK',
+          studio_heading: 'Process, visual DNA & stack.',
+          studio_sub: 'Combining disciplined design systems with modern frontend engineering to build scalable digital flagships.',
+          color_arch: 'BRAND COLOR ARCHITECTURE',
+          click_copy: 'Click swatch to copy',
+          typo_stack: 'TYPOGRAPHY & TECH STACK',
+          core_stack: 'CORE ENGINEERING STACK',
+          testimonials_tag: 'CLIENT ENDORSEMENTS',
+          faq_tag: 'FREQUENTLY ASKED QUESTIONS',
+          faq_heading: 'Clarity before we begin.',
+          contact_heading: 'Have a bold idea? Let’s make it iconic.',
+          contact_sub: 'Share your project vision and our strategy directors will respond with a tailored roadmap.',
+          direct_email: 'DIRECT INQUIRIES',
+          form_name: 'Full Name *',
+          form_email: 'Email Address *',
+          form_type: 'Project Discipline',
+          type_web: 'Web & Digital',
+          type_brand: 'Brand Identity',
+          type_ai: 'AI & Product',
+          form_details: 'Project Details',
+          form_submit: 'Submit Project Inquiry',
+          success_title: 'Brief Received',
+          success_desc: 'Thank you for reaching out to TURKI. Our directors will review your brief and respond within 24 hours.',
+          send_another: 'Send Another Inquiry',
+          rights: 'ALL RIGHTS RESERVED.',
+          back_top: 'BACK TO TOP ↑'
+        }
+      };
+
+      const SERVICES = [
+        {
+          number: '01',
+          title: { ar: 'الاستراتيجية الإبداعية', en: 'Creative Strategy' },
+          description: {
+            ar: 'نحدد جوهر العلامة التجارية، تموضعها في السوق، وصوتها الفريد لصناعة ميزة تنافسية مستدامة.',
+            en: 'Defining brand essence, market positioning, and unmistakable voice to forge lasting competitive advantage.'
+          },
+          deliverables: {
+            ar: ['تموضع العلامة التجارية', 'البحث وتحليل المنافسين', 'السرد القصصي الاستراتيجي', 'خارطة الطريق الرقمية'],
+            en: ['Brand Positioning', 'Competitive Intelligence', 'Strategic Storytelling', 'Digital Roadmap']
+          },
+          image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=85'
+        },
+        {
+          number: '02',
+          title: { ar: 'تصميم التجارب الرقمية', en: 'Digital Experience Design' },
+          description: {
+            ar: 'نصمم واجهات وتجارب مستخدم استثنائية تمزج بين الجمال التحريري وسهولة الاستخدام المطلقة.',
+            en: 'Crafting extraordinary user interfaces and journeys blending editorial beauty with effortless usability.'
+          },
+          deliverables: {
+            ar: ['تصميم واجهات UI/UX', 'النماذج الأولية التفاعلية', 'أنظمة التصميم الشاملة', 'توجيه الحركة التفاعلية'],
+            en: ['UI/UX Architecture', 'Interactive Prototyping', 'Design Systems', 'Motion Direction']
+          },
+          image: 'https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1200&q=85'
+        },
+        {
+          number: '03',
+          title: { ar: 'تصميم وتطوير المواقع', en: 'Web Design & Engineering' },
+          description: {
+            ar: 'نطور منصات ومواقع إلكترونية فائقة السرعة مدعومة بأحدث تقنيات الحركة والانتقالات السينمائية.',
+            en: 'Engineering ultra-fast web platforms powered by cutting-edge motion choreography and clean architecture.'
+          },
+          deliverables: {
+            ar: ['تطوير React & Next.js', 'حركات GSAP السينمائية', 'تحسين الأداء والسيو SEO', 'متاجر إلكترونية مخصصة'],
+            en: ['React & Next.js Builds', 'GSAP Choreography', 'Performance & Technical SEO', 'Bespoke Commerce']
+          },
+          image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=85'
+        },
+        {
+          number: '04',
+          title: { ar: 'بناء الهوية التجارية', en: 'Brand Identity Systems' },
+          description: {
+            ar: 'نبتكر هويات بصرية أيقونية وشعارات هندسية متكاملة تترسخ في الذاكرة عبر جميع نقاط الاتصال.',
+            en: 'Creating iconic visual identities and geometric wordmarks engineered to endure across every touchpoint.'
+          },
+          deliverables: {
+            ar: ['تصميم الشعارات والرموز', 'الهوية البصرية الكاملة', 'إرشادات العلامة Brand Book', 'التوجيه الفني والتصوير'],
+            en: ['Logo & Wordmark Design', 'Visual Identity Systems', 'Comprehensive Brand Books', 'Art Direction']
+          },
+          image: 'https://images.unsplash.com/photo-1634942537034-2531766767d1?auto=format&fit=crop&w=1200&q=85'
+        },
+        {
+          number: '05',
+          title: { ar: 'التقنية والذكاء الاصطناعي', en: 'Technology & AI Solutions' },
+          description: {
+            ar: 'ندمج حلول الذكاء الاصطناعي التوليدي والأتمتة الذكية في المنتجات الرقمية لتعزيز الكفاءة والابتكار.',
+            en: 'Integrating generative AI and intelligent automation into digital products to accelerate innovation.'
+          },
+          deliverables: {
+            ar: ['تطبيقات الذكاء الاصطناعي', 'المساعدات الذكية المخصصة', 'تطوير البرمجيات السحابية', 'ربط الأنظمة والـ APIs'],
+            en: ['AI-Powered Products', 'Custom AI Assistants', 'Cloud Web Applications', 'API & System Architecture']
+          },
+          image: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1200&q=85'
+        },
+        {
+          number: '06',
+          title: { ar: 'التسويق والنمو الرقمي', en: 'Digital Marketing & Growth' },
+          description: {
+            ar: 'نطلق حملات رقمية إبداعية مدفوعة بالبيانات لتحويل الانتباه إلى ولاء ونمو ملموس في الأعمال.',
+            en: 'Launching data-informed creative campaigns that turn brand attention into measurable business growth.'
+          },
+          deliverables: {
+            ar: ['استراتيجيات الإطلاق', 'إنتاج المحتوى الإبداعي', 'تحسين معدل التحويل CRO', 'إدارة الحضور الرقمي'],
+            en: ['Go-To-Market Launches', 'Creative Content Production', 'Conversion Optimization', 'Digital Brand Growth']
+          },
+          image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85'
+        }
+      ];
+
+      const PROJECTS = [
+        {
+          id: 'noor-architecture',
+          number: '01',
+          title: { ar: 'نور للعمارة المعاصرة', en: 'NOOR ARCHITECTURE' },
+          category: { ar: 'الهوية البصرية وتجربة الويب', en: 'Brand Identity & Web Experience' },
+          categoryKey: 'web',
+          year: '2026',
+          client: { ar: 'مجموعة نور المعمارية — الرياض', en: 'Noor Architectural Group — Riyadh' },
+          summary: {
+            ar: 'إعادة صياغة الحضور الرقمي والهوية البصرية لاستوديو عمارة معاصرة يمزج بين الضوء والكتلة الخرسانية.',
+            en: 'Reimagining the digital presence and visual identity for a contemporary architecture studio blending light and monolithic concrete.'
+          },
+          challenge: {
+            ar: 'نقل الإحساس الفراغي والمعماري للمشاريع الواقعية إلى شاشة رقمية دون التضحية بسرعة الأداء أو بساطة التصفح.',
+            en: 'Translating spatial architectural sensations onto a digital screen without sacrificing performance or navigational clarity.'
+          },
+          solution: {
+            ar: 'بناء نظام تحريري يعتمد على الشبكات غير المتماثلة، والانتقالات السينمائية السلسة، وتباين الأبيض والأسود لإبراز المشاريع كأعمال فنية.',
+            en: 'Crafted an editorial system built on asymmetric grids, fluid cinematic transitions, and stark monochrome contrast.'
+          },
+          metrics: [
+            { label: { ar: 'زيادة التفاعل الرقمي', en: 'Digital Engagement Lift' }, value: '+240%' },
+            { label: { ar: 'متوسط مدة الجلسة', en: 'Avg. Session Duration' }, value: '04:35' },
+            { label: { ar: 'جوائز تصميم عالمية', en: 'Design Recognitions' }, value: '03' }
+          ],
+          image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=85',
+          secondaryImage: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1400&q=85',
+          tags: ['Art Direction', 'WebGL Motion', 'Design System']
+        },
+        {
+          id: 'kayan-ai',
+          number: '02',
+          title: { ar: 'منصة كيان للذكاء الاصطناعي', en: 'KAYAN AI SYSTEMS' },
+          category: { ar: 'المنتجات الرقمية والذكاء الاصطناعي', en: 'AI Product & Interface Design' },
+          categoryKey: 'ai',
+          year: '2026',
+          client: { ar: 'شركة كيان للتقنيات المتقدمة', en: 'Kayan Advanced Technologies' },
+          summary: {
+            ar: 'تصميم واجهة تشغيلية وهوية علامة تجارية لمنظومة ذكاء اصطناعي مؤسسية تتسم بالدقة والوضوح.',
+            en: 'Designing an operational interface and brand identity for an enterprise AI ecosystem built on clarity and precision.'
+          },
+          challenge: {
+            ar: 'تبسيط البيانات الضخمة والنماذج التنبؤية المعقدة في تجربة استخدام بديهية ومريحة بصرياً.',
+            en: 'Distilling complex predictive models and massive data streams into an intuitive, visually serene user experience.'
+          },
+          solution: {
+            ar: 'ابتكار لغة بصرية هندسية ونظام مكونات تفاعلي يعتمد على التباين العالي والحركة الدقيقة الموجهة للانتباه.',
+            en: 'Engineered a geometric visual language and interactive component architecture driven by high contrast and purposeful micro-motion.'
+          },
+          metrics: [
+            { label: { ar: 'سرعة إنجاز المهام', en: 'Task Completion Speed' }, value: '3.2x' },
+            { label: { ar: 'معدل رضا المستخدمين', en: 'User Satisfaction' }, value: '98.4%' },
+            { label: { ar: 'مكونات نظام التصميم', en: 'Design System Tokens' }, value: '180+' }
+          ],
+          image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1400&q=85',
+          secondaryImage: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1400&q=85',
+          tags: ['AI Interface', 'Brand Strategy', 'React Architecture']
+        },
+        {
+          id: 'athar-gallery',
+          number: '03',
+          title: { ar: 'معرض أثر للفن المعاصر', en: 'ATHAR ART BIENNALE' },
+          category: { ar: 'الهوية التجارية والتجارب التفاعلية', en: 'Brand Identity & Digital Exhibition' },
+          categoryKey: 'brand',
+          year: '2025',
+          client: { ar: 'مؤسسة أثر الثقافية', en: 'Athar Cultural Foundation' },
+          summary: {
+            ar: 'هوية بصرية متكاملة وتجربة رقمية تفاعلية لبينالي الفنون المعاصرة تجمع بين الخط العربي والهندسة الحديثة.',
+            en: 'Comprehensive visual identity and digital exhibition experience uniting Arabic typography with modernist geometry.'
+          },
+          challenge: {
+            ar: 'بناء هوية مرنة تعمل بكفاءة على الملصقات العملاقة، الكتيبات المطبوعة، والمنصة الرقمية التفاعلية.',
+            en: 'Creating a fluid identity capable of scaling from monumental street posters to an interactive digital archive.'
+          },
+          solution: {
+            ar: 'تطوير نظام طباعي جريء يرتكز على التباين الحاد والحركة المستمرة المستوحاة من إيقاع الخط.',
+            en: 'Developed a bold typographic grid anchored by stark contrast and kinetic rhythm.'
+          },
+          metrics: [
+            { label: { ar: 'زوار المنصة الرقمية', en: 'Digital Exhibition Visitors' }, value: '420K' },
+            { label: { ar: 'تغطية إعلامية دولية', en: 'Global Press Features' }, value: '45+' },
+            { label: { ar: 'نمو مبيعات التذاكر', en: 'Ticket Conversion Lift' }, value: '+185%' }
+          ],
+          image: 'https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=1400&q=85',
+          secondaryImage: 'https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=1400&q=85',
+          tags: ['Visual Identity', 'Typography', 'Exhibition Web']
+        },
+        {
+          id: 'sada-audio',
+          number: '04',
+          title: { ar: 'صدى للصوتيات الفاخرة', en: 'SADA ACOUSTICS' },
+          category: { ar: 'تصميم وتطوير المواقع', en: 'Digital Flagship & E-Commerce' },
+          categoryKey: 'web',
+          year: '2025',
+          client: { ar: 'صدى للهندسة الصوتية', en: 'Sada Acoustic Engineering' },
+          summary: {
+            ar: 'متجر رقمي وتجربة استكشاف ثلاثية الأبعاد لسماعات ومعدات صوتية مصممة بدقة متناهية.',
+            en: 'Digital flagship and interactive product showcase for precision-crafted acoustic hardware.'
+          },
+          challenge: {
+            ar: 'إبراز جودة الخامات المعدنية والهندسة الصوتية الدقيقة عبر تجربة تصفح غامرة وسريعة.',
+            en: 'Conveying tactile metal finishes and acoustic precision through an immersive, high-speed web experience.'
+          },
+          solution: {
+            ar: 'تصميم مشاهد سينمائية داكنة مع إضاءة درامية وتأثيرات تمرير تفاعلية تكشف تفاصيل المنتج تدريجياً.',
+            en: 'Crafted dark cinematic scenes with dramatic lighting and scroll-driven reveals exposing hardware craftsmanship.'
+          },
+          metrics: [
+            { label: { ar: 'ارتفاع معدل التحويل', en: 'Conversion Rate Uplift' }, value: '+162%' },
+            { label: { ar: 'درجة سرعة الأداء', en: 'Lighthouse Performance' }, value: '99/100' },
+            { label: { ar: 'متوسط قيمة الطلب', en: 'Average Order Value' }, value: '+48%' }
+          ],
+          image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1600&q=85',
+          secondaryImage: 'https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=1400&q=85',
+          tags: ['Product Launch', 'Motion Direction', 'E-Commerce']
+        }
+      ];
+
+      const PHASES = [
+        { step: '01', title: { ar: 'الاستكشاف والاستراتيجية', en: 'Discovery & Strategy' }, desc: { ar: 'تحليل السوق، تحديد الجمهور، وبناء الرؤية الإبداعية وخارطة تجربة المستخدم.', en: 'Market research, audience insight, and defining creative direction & UX architecture.' } },
+        { step: '02', title: { ar: 'التوجيه الفني والهوية', en: 'Art Direction & UI' }, desc: { ar: 'تصميم الشبكات البصرية، اختيار الخطوط، وصناعة نماذج تفاعلية عالية الدقة.', en: 'Editorial grids, typographic hierarchy, and high-fidelity interactive prototypes.' } },
+        { step: '03', title: { ar: 'الهندسة والحركة', en: 'Engineering & Motion' }, desc: { ar: 'تطوير الواجهات باستخدام React وTypeScript مع برمجة الحركات السينمائية السلسة.', en: 'Clean React & TypeScript builds paired with fluid, hardware-accelerated motion.' } },
+        { step: '04', title: { ar: 'الإطلاق والتحسين', en: 'Launch & Optimization' }, desc: { ar: 'اختبارات الأداء والسرعة عبر كافة الأجهزة وتحسين الظهور في محركات البحث.', en: 'Cross-device QA, speed optimization, technical SEO, and continuous growth support.' } }
+      ];
+
+      const TESTIMONIALS = [
+        {
+          quote: {
+            ar: '«تعاوننا مع استوديو TURKI نقل علامتنا التجارية إلى مستوى عالمي. الدقة في التفاصيل البصرية والحركات السينمائية جعلت موقعنا يتفوق على كافة المنافسين في المنطقة.»',
+            en: '“Partnering with TURKI elevated our brand onto a global stage. Their obsessive attention to typographic precision and cinematic motion set a new benchmark in our industry.”'
+          },
+          author: { ar: 'م. فيصل العتيبي', en: 'Eng. Faisal Al-Otaibi' },
+          role: { ar: 'الرئيس التنفيذي — مجموعة نور المعمارية', en: 'CEO — Noor Architectural Group' }
+        },
+        {
+          quote: {
+            ar: '«فريق TURKI لا يصمم مجرد مواقع، بل يبني تجارب رقمية متكاملة تجمع بين الاستراتيجية العميقة والتنفيذ الهندسي المتقن. النتيجة فاقت كل توقعاتنا.»',
+            en: '“TURKI doesn’t just build websites; they architect holistic digital experiences uniting deep strategy with flawless engineering. The outcome exceeded every KPI.”'
+          },
+          author: { ar: 'سارة المنصور', en: 'Sara Al-Mansour' },
+          role: { ar: 'نائب الرئيس للتسويق — شركة كيان للذكاء الاصطناعي', en: 'VP of Brand — Kayan AI Systems' }
+        },
+        {
+          quote: {
+            ar: '«منذ اللحظة الأولى شعرنا أننا نعمل مع وكالة عالمية تفهم روح العلامة وتحول الأفكار المعقدة إلى تصميم بسيط وفخم لا يُنسى.»',
+            en: '“From day one, it felt like working with a premier international studio capable of distilling complex ideas into unforgettable, restrained luxury.”'
+          },
+          author: { ar: 'طارق الدوسري', en: 'Tariq Al-Dosari' },
+          role: { ar: 'المؤسس — صدى للصوتيات الفاخرة', en: 'Founder — Sada Acoustics' }
+        }
+      ];
+
+      const FAQS = [
+        {
+          q: { ar: 'ما الذي يميز استوديو TURKI عن الوكالات التقليدية؟', en: 'What sets TURKI Studio apart from traditional agencies?' },
+          a: {
+            ar: 'نحن نرفض القوالب الجاهزة والحلول النمطية. كل مشروع في TURKI يُبنى من الصفر بوصفه عملاً فنياً وهندسياً مخصصاً يجمع بين التوجه البصري الجريء، الأداء فائق السرعة، والاستراتيجية التجارية الواضحة.',
+            en: 'We reject templates and cookie-cutter solutions. Every TURKI engagement is crafted from the ground up as a bespoke piece of design and engineering—uniting bold art direction, high-speed performance, and commercial strategy.'
+          }
+        },
+        {
+          q: { ar: 'كم تستغرق مدة تنفيذ مشروع متكامل (هوية وموقع إلكتروني)؟', en: 'What is the typical timeline for a full brand and web project?' },
+          a: {
+            ar: 'تتراوح مدة المشاريع المتكاملة عادةً بين 6 إلى 12 أسبوعاً، مقسمة بوضوح على مراحل الاستراتيجية، التصميم البصري التفاعلي، التطوير الهندسي، واختبارات الأداء والإطلاق.',
+            en: 'End-to-end projects typically span 6 to 12 weeks, structured transparently across Strategy, Art Direction & UI/UX, Engineering & Motion, and QA Launch.'
+          }
+        },
+        {
+          q: { ar: 'هل يدعم الموقع اللغتين العربية والإنجليزية بشكل كامل؟', en: 'Do you build fully bilingual Arabic (RTL) and English (LTR) experiences?' },
+          a: {
+            ar: 'نعم، نتخصص في تصميم وتطوير التجارب ثنائية اللغة مع مراعاة التوازن الطباعي الدقيق لاتجاه الكتابة من اليمين إلى اليسار (RTL) ومن اليسار إلى اليمين (LTR) دون أي خلل في الحركات أو التخطيط.',
+            en: 'Yes. We specialize in native bilingual architectures with bespoke typographic pairing and seamless RTL/LTR layout mirroring without compromising motion or grid harmony.'
+          }
+        },
+        {
+          q: { ar: 'كيف يمكننا بدء مشروع جديد مع TURKI؟', en: 'How do we initiate a new project with TURKI?' },
+          a: {
+            ar: 'يمكنك تعبئة نموذج بدء المشروع في أسفل الصفحة مع توضيح فكرتك ونطاق العمل، وسيقوم فريقنا الاستراتيجي بمراجعة التفاصيل والتواصل معك خلال 24 ساعة لترتيب جلسة استكشافية.',
+            en: 'Simply complete the project inquiry form at the bottom of the page with your vision and scope. Our strategy directors review every brief and respond within 24 hours to schedule a discovery session.'
+          }
+        }
+      ];
+
+      // 1. Preloader sequence (fast & guaranteed dismissal)
+      let progress = 15;
+      const preloader = document.getElementById('preloader');
+      const loaderBar = document.getElementById('loader-bar');
+      const loaderPercent = document.getElementById('loader-percent');
+
+      const finishPreloader = () => {
+        if (loaderBar) loaderBar.style.width = '100%';
+        if (loaderPercent) loaderPercent.textContent = '100%';
+        setTimeout(() => {
+          if (preloader) preloader.style.transform = 'translateY(-100%)';
+        }, 250);
+      };
+
+      const timer = setInterval(() => {
+        progress += Math.floor(Math.random() * 22) + 14;
+        if (progress >= 100) {
+          progress = 100;
+          clearInterval(timer);
+          finishPreloader();
+        } else {
+          if (loaderBar) loaderBar.style.width = progress + '%';
+          if (loaderPercent) loaderPercent.textContent = String(progress).padStart(2, '0') + '%';
+        }
+      }, 60);
+
+      // Safety fallback
+      setTimeout(finishPreloader, 1500);
+
+      // 2. Render Services
+      function renderServices() {
+        const container = document.getElementById('services-list');
+        if (!container) return;
+        container.innerHTML = SERVICES.map((srv, idx) => {
+          const isActive = idx === activeService;
+          return `
+            <div data-srv-idx="${idx}" class="srv-item py-7 md:py-9 cursor-pointer transition-all duration-300 ${isActive ? 'px-4 md:px-6 bg-white/[0.03]' : 'opacity-75 hover:opacity-100'}">
+              <div class="flex items-center justify-between gap-4">
+                <div class="flex items-baseline gap-5 md:gap-8">
+                  <span class="font-en text-sm md:text-base font-bold ${isActive ? 'text-[#FF4500]' : 'text-[#737373]'}">${srv.number}</span>
+                  <h3 class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight">${srv.title[lang]}</h3>
+                </div>
+                <div class="w-10 h-10 rounded-full border flex items-center justify-center shrink-0 transition-all duration-300 ${isActive ? 'bg-[#FF4500] border-[#FF4500] text-white rotate-45' : 'border-white/20 text-white/60'}">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                </div>
+              </div>
+              ${isActive ? `
+                <div class="mt-5 ps-9 md:ps-14 space-y-4">
+                  <p class="text-[#A3A3A3] text-sm md:text-base leading-relaxed max-w-xl">${srv.description[lang]}</p>
+                  <div class="flex flex-wrap gap-2 pt-1">
+                    ${srv.deliverables[lang].map(t => `<span class="px-3 py-1 rounded-full text-xs bg-white/5 border border-white/10 text-white/85">${t}</span>`).join('')}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+
+        const current = SERVICES[activeService];
+        document.getElementById('service-preview-img').src = current.image;
+        document.getElementById('service-preview-num').textContent = `${current.number} / 06`;
+        document.getElementById('service-preview-title').textContent = current.title[lang];
+        document.getElementById('service-preview-desc').textContent = current.description[lang];
+
+        document.querySelectorAll('.srv-item').forEach(el => {
+          el.addEventListener('mouseenter', () => {
+            activeService = Number(el.dataset.srvIdx);
+            renderServices();
+          });
+          el.addEventListener('click', () => {
+            activeService = Number(el.dataset.srvIdx);
+            renderServices();
+          });
+        });
+      }
+
+      // 3. Render Projects & Case Study Modal
+      function renderProjects() {
+        const grid = document.getElementById('projects-grid');
+        if (!grid) return;
+        const list = selectedCategory === 'all' ? PROJECTS : PROJECTS.filter(p => p.categoryKey === selectedCategory);
+        grid.innerHTML = list.map((project, index) => {
+          const colSpan = index % 4 === 0 ? 'md:col-span-8' : index % 4 === 1 ? 'md:col-span-4' : index % 4 === 2 ? 'md:col-span-5' : 'md:col-span-7';
+          return `
+            <article data-proj-id="${project.id}" class="project-card ${colSpan} group cursor-pointer flex flex-col">
+              <div class="relative overflow-hidden rounded-2xl bg-[#141414] border border-white/10">
+                <img src="${project.image}" alt="${project.title[lang]}" class="w-full h-[360px] sm:h-[460px] lg:h-[520px] object-cover group-hover:scale-105 transition-transform duration-700 ease-out" />
+                <div class="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors"></div>
+                <div class="absolute top-5 inset-x-5 flex items-center justify-between">
+                  <span class="px-3.5 py-1.5 rounded-full bg-black/70 backdrop-blur-md text-xs font-en font-bold border border-white/15">${project.number} — ${project.year}</span>
+                  <span class="w-11 h-11 rounded-full bg-[#F5F5F2] text-[#0A0A0A] group-hover:bg-[#FF4500] group-hover:text-white flex items-center justify-center transition-all duration-300">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                  </span>
+                </div>
+              </div>
+              <div class="mt-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-[#FF4500]">${project.category[lang]}</span>
+                  <h3 class="text-2xl md:text-3xl font-bold mt-1 group-hover:text-[#FF4500] transition-colors">${project.title[lang]}</h3>
+                </div>
+                <p class="text-sm text-[#A3A3A3] max-w-md">${project.summary[lang]}</p>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.project-card').forEach(card => {
+          card.addEventListener('click', () => openCaseStudy(card.dataset.projId));
+        });
+      }
+
+      function openCaseStudy(id) {
+        const proj = PROJECTS.find(p => p.id === id);
+        if (!proj) return;
+        const modal = document.getElementById('case-modal');
+        document.getElementById('modal-top-title').textContent = proj.title[lang];
+        document.getElementById('modal-body').innerHTML = `
+          <div class="mb-10">
+            <span class="font-en text-xs font-bold tracking-[0.25em] text-[#FF4500] uppercase">CASE STUDY ${proj.number} — ${proj.year}</span>
+            <h1 class="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight mt-3">${proj.title[lang]}</h1>
+            <p class="text-lg md:text-2xl text-[#A3A3A3] mt-5 max-w-3xl leading-relaxed">${proj.summary[lang]}</p>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-6 py-8 border-y border-white/15 mb-12 text-sm">
+            <div><span class="block text-xs text-[#737373] uppercase mb-1">${lang === 'ar' ? 'العميل' : 'CLIENT'}</span><span class="font-semibold">${proj.client[lang]}</span></div>
+            <div><span class="block text-xs text-[#737373] uppercase mb-1">${lang === 'ar' ? 'التصنيف' : 'DISCIPLINE'}</span><span class="font-semibold">${proj.category[lang]}</span></div>
+            <div><span class="block text-xs text-[#737373] uppercase mb-1">${lang === 'ar' ? 'السنة' : 'YEAR'}</span><span class="font-en font-semibold">${proj.year}</span></div>
+            <div><span class="block text-xs text-[#737373] uppercase mb-1">${lang === 'ar' ? 'المخرجات' : 'DELIVERABLES'}</span><span class="font-en font-semibold">${proj.tags.join(' • ')}</span></div>
+          </div>
+          <div class="rounded-3xl overflow-hidden border border-white/15 mb-16">
+            <img src="${proj.image}" alt="${proj.title[lang]}" class="w-full max-h-[680px] object-cover" />
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
+            <div class="p-8 md:p-10 rounded-2xl bg-[#141414] border border-white/10">
+              <span class="font-en text-xs text-[#FF4500] font-bold tracking-widest uppercase">01 / ${lang === 'ar' ? 'التحدي' : 'THE CHALLENGE'}</span>
+              <p class="mt-4 text-base md:text-lg text-white/85 leading-relaxed">${proj.challenge[lang]}</p>
+            </div>
+            <div class="p-8 md:p-10 rounded-2xl bg-[#141414] border border-white/10">
+              <span class="font-en text-xs text-[#FF4500] font-bold tracking-widest uppercase">02 / ${lang === 'ar' ? 'الحل الإبداعي والهندسي' : 'THE SOLUTION'}</span>
+              <p class="mt-4 text-base md:text-lg text-white/85 leading-relaxed">${proj.solution[lang]}</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-16">
+            ${proj.metrics.map(m => `
+              <div class="p-8 rounded-2xl bg-[#F5F5F2] text-[#0A0A0A] flex flex-col justify-between">
+                <span class="font-en text-4xl md:text-5xl font-bold tracking-tighter text-[#FF4500]">${m.value}</span>
+                <span class="text-sm font-bold mt-4">${m.label[lang]}</span>
+              </div>
+            `).join('')}
+          </div>
+          <div class="rounded-3xl overflow-hidden border border-white/15 mb-16">
+            <img src="${proj.secondaryImage}" alt="${proj.title[lang]}" class="w-full max-h-[580px] object-cover" />
+          </div>
+        `;
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      document.getElementById('close-modal-btn').addEventListener('click', () => {
+        document.getElementById('case-modal').classList.add('hidden');
+        document.body.style.overflow = '';
+      });
+
+      // 4. Render Studio Phases
+      function renderPhases() {
+        const el = document.getElementById('studio-phases');
+        if (!el) return;
+        el.innerHTML = PHASES.map(p => `
+          <div class="p-8 rounded-2xl bg-white border border-black/10 hover:border-[#FF4500] transition-colors flex flex-col justify-between">
+            <div>
+              <span class="font-en text-xs font-bold px-3 py-1 rounded-full bg-[#0A0A0A] text-white">PHASE ${p.step}</span>
+              <h3 class="text-xl md:text-2xl font-bold mt-6 mb-3">${p.title[lang]}</h3>
+              <p class="text-sm text-black/70 leading-relaxed">${p.desc[lang]}</p>
+            </div>
+            <div class="mt-8 pt-4 border-t border-black/10 flex items-center justify-between text-xs font-en text-black/40">
+              <span>TURKI METHODOLOGY</span>
+              <span>${p.step}/04</span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // 5. Render Testimonials
+      function renderTestimonials() {
+        const item = TESTIMONIALS[testimonialIdx];
+        document.getElementById('testimonial-quote').textContent = item.quote[lang];
+        document.getElementById('testimonial-author').textContent = item.author[lang];
+        document.getElementById('testimonial-role').textContent = item.role[lang];
+        document.getElementById('testimonial-dots').innerHTML = TESTIMONIALS.map((_, idx) => `
+          <button data-t-idx="${idx}" class="t-dot h-2 rounded-full transition-all ${idx === testimonialIdx ? 'w-8 bg-[#FF4500]' : 'w-2 bg-white/25'}"></button>
+        `).join('');
+        document.querySelectorAll('.t-dot').forEach(btn => {
+          btn.addEventListener('click', () => {
+            testimonialIdx = Number(btn.dataset.tIdx);
+            renderTestimonials();
+          });
+        });
+      }
+
+      document.getElementById('prev-testimonial').addEventListener('click', () => {
+        testimonialIdx = (testimonialIdx - 1 + TESTIMONIALS.length) % TESTIMONIALS.length;
+        renderTestimonials();
+      });
+      document.getElementById('next-testimonial').addEventListener('click', () => {
+        testimonialIdx = (testimonialIdx + 1) % TESTIMONIALS.length;
+        renderTestimonials();
+      });
+
+      // 6. Render FAQs
+      function renderFaqs() {
+        const list = document.getElementById('faq-list');
+        if (!list) return;
+        list.innerHTML = FAQS.map((faq, idx) => {
+          const isOpen = idx === openFaq;
+          return `
+            <div class="py-6">
+              <button data-faq-idx="${idx}" class="faq-btn w-full flex items-center justify-between gap-6 text-start">
+                <span class="text-lg sm:text-xl md:text-2xl font-bold">${faq.q[lang]}</span>
+                <span class="w-9 h-9 rounded-full border flex items-center justify-center shrink-0 transition-colors ${isOpen ? 'bg-[#FF4500] border-[#FF4500] text-white' : 'border-white/20 text-white/70'}">
+                  ${isOpen ? '−' : '+'}
+                </span>
+              </button>
+              ${isOpen ? `<p class="mt-4 text-sm md:text-base text-[#A3A3A3] leading-relaxed max-w-3xl">${faq.a[lang]}</p>` : ''}
+            </div>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.faq-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.faqIdx);
+            openFaq = openFaq === idx ? -1 : idx;
+            renderFaqs();
+          });
+        });
+      }
+
+      // 7. Language Switching
+      function applyLanguage() {
+        const isRtl = lang === 'ar';
+        document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+        document.documentElement.lang = lang;
+        document.body.classList.toggle('font-ar', isRtl);
+        document.body.classList.toggle('font-en', !isRtl);
+        document.getElementById('lang-label').textContent = isRtl ? 'EN' : 'عربي';
+
+        const marquee = document.getElementById('marquee-track');
+        if (marquee) {
+          marquee.className = isRtl ? 'animate-marquee-rtl' : 'animate-marquee';
+        }
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (I18N[lang][key]) el.textContent = I18N[lang][key];
+        });
+
+        document.getElementById('input-name').placeholder = isRtl ? 'أدخل اسمك' : 'Your name';
+        document.getElementById('input-details').placeholder = isRtl
+          ? 'حدثنا عن أهدافك، الجدول الزمني، ورؤيتك للمشروع...'
+          : 'Tell us about your objectives, timeline, and vision...';
+
+        renderServices();
+        renderProjects();
+        renderPhases();
+        renderTestimonials();
+        renderFaqs();
+      }
+
+      document.getElementById('lang-toggle').addEventListener('click', () => {
+        lang = lang === 'ar' ? 'en' : 'ar';
+        applyLanguage();
+      });
+
+      // 8. Category Filters
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedCategory = btn.dataset.cat;
+          document.querySelectorAll('.filter-btn').forEach(b => {
+            b.className = 'filter-btn px-5 py-2.5 rounded-full text-xs font-bold bg-white/5 text-[#A3A3A3] hover:text-white border border-white/10';
+          });
+          btn.className = 'filter-btn px-5 py-2.5 rounded-full text-xs font-bold bg-[#F5F5F2] text-[#0A0A0A]';
+          renderProjects();
+        });
+      });
+
+      // 9. Fullscreen Drawer
+      const menu = document.getElementById('fullscreen-menu');
+      const openMenu = () => {
+        menu.classList.remove('opacity-0', 'pointer-events-none');
+        document.body.style.overflow = 'hidden';
+      };
+      const closeMenu = () => {
+        menu.classList.add('opacity-0', 'pointer-events-none');
+        document.body.style.overflow = '';
+      };
+      document.getElementById('open-menu-btn').addEventListener('click', openMenu);
+      document.getElementById('close-menu-btn').addEventListener('click', closeMenu);
+      document.querySelectorAll('.drawer-link').forEach(link => {
+        link.addEventListener('mouseenter', () => {
+          document.getElementById('drawer-preview-img').src = link.dataset.preview;
+        });
+        link.addEventListener('click', closeMenu);
+      });
+      document.querySelectorAll('.drawer-close-on-click').forEach(el => el.addEventListener('click', closeMenu));
+
+      // 10. Color Swatch Copy
+      document.querySelectorAll('.swatch-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const hex = btn.dataset.hex;
+          navigator.clipboard?.writeText(hex);
+          const fb = document.getElementById('copy-feedback');
+          fb.textContent = (lang === 'ar' ? 'تم النسخ: ' : 'Copied: ') + hex;
+          setTimeout(() => {
+            fb.textContent = I18N[lang].click_copy;
+          }, 1800);
+        });
+      });
+
+      // 11. Contact Form & Discipline Toggle
+      document.querySelectorAll('.type-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.type-btn').forEach(b => {
+            b.className = 'type-btn py-3 px-3 rounded-xl text-xs font-bold border bg-white/5 border-white/10 text-white/75';
+          });
+          btn.className = 'type-btn py-3 px-3 rounded-xl text-xs font-bold border bg-[#FF4500] border-[#FF4500] text-white';
+        });
+      });
+
+      document.getElementById('contact-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (document.getElementById('honeypot').value) return;
+        document.getElementById('contact-form').classList.add('hidden');
+        document.getElementById('form-success').classList.remove('hidden');
+      });
+
+      document.getElementById('reset-form-btn').addEventListener('click', () => {
+        document.getElementById('contact-form').reset();
+        document.getElementById('form-success').classList.add('hidden');
+        document.getElementById('contact-form').classList.remove('hidden');
+      });
+
+      // 12. Scroll Effects & Reveal Observer
+      const navbar = document.getElementById('navbar');
+      const heroParallax = document.getElementById('hero-parallax');
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        if (y > 60) {
+          navbar.classList.add('bg-[#0A0A0A]/85', 'backdrop-blur-xl', 'border-b', 'border-white/10', 'py-4');
+          navbar.classList.remove('bg-transparent', 'py-6', 'md:py-8');
+        } else {
+          navbar.classList.remove('bg-[#0A0A0A]/85', 'backdrop-blur-xl', 'border-b', 'border-white/10', 'py-4');
+          navbar.classList.add('bg-transparent', 'py-6', 'md:py-8');
+        }
+        if (heroParallax && y < 1200) {
+          heroParallax.style.transform = `translate3d(0, ${y * 0.2}px, 0)`;
+        }
+      }, { passive: true });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('is-visible');
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+
+      // 13. Custom Cursor
+      const cursor = document.getElementById('custom-cursor');
+      window.addEventListener('mousemove', (e) => {
+        if (cursor) cursor.style.transform = `translate3d(${e.clientX - 10}px, ${e.clientY - 10}px, 0)`;
+      }, { passive: true });
+
+      // Initialize all sections immediately
+      applyLanguage();
+    })();
+  </script>
+</body>
+</html>

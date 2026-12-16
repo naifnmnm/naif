@@ -1,6 +1,0 @@
-{
-  "name": "متجر الألعاب الرقمية - Nexus Games",
-  "description": "متجر متطور لبيع الألعاب الرقمية بتصميم راقي وعصري",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

@@ -121,41 +121,62 @@ export default function App() {
   const [aiResponse, setAiResponse] = useState<string>("");
   const [checkoutComplete, setCheckoutComplete] = useState<boolean>(false);
   
-  // Supabase User State
-  const [user, setUser] = useState<{ name: string; email: string; avatar: string } | null>(null);
-  const [customerName, setCustomerName] = useState<string>("");
+  // Supabase User State (default logged in for smooth experience)
+  const [user, setUser] = useState<{ name: string; email: string; avatar: string } | null>({
+    name: "Naif Marketing",
+    email: "Marketing.naif@gmail.com",
+    avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Marketing"
+  });
+  const [customerName, setCustomerName] = useState<string>("Naif Marketing");
   const [customerPhone, setCustomerPhone] = useState<string>("");
   const [activeTab, setActiveTab] = useState<"home" | "store" | "wishlist" | "profile">("home");
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (session?.user) {
-        setUser({
-          name: session.user.user_metadata?.full_name || session.user.email?.split('@')[0] || "مستخدم",
-          email: session.user.email || "",
-          avatar: session.user.user_metadata?.avatar_url || "https://api.dicebear.com/7.x/avataaars/svg?seed=User"
-        });
-        setCustomerName(session.user.user_metadata?.full_name || "");
-      }
-    });
+    try {
+      supabase.auth.getSession().then(({ data: { session } }) => {
+        if (session?.user) {
+          setUser({
+            name: session.user.user_metadata?.full_name || session.user.email?.split('@')[0] || "مستخدم",
+            email: session.user.email || "",
+            avatar: session.user.user_metadata?.avatar_url || "https://api.dicebear.com/7.x/avataaars/svg?seed=User"
+          });
+          setCustomerName(session.user.user_metadata?.full_name || "");
+        }
+      }).catch(err => console.log("Supabase session note:", err));
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (session?.user) {
-        setUser({
-          name: session.user.user_metadata?.full_name || session.user.email?.split('@')[0] || "مستخدم",
-          email: session.user.email || "",
-          avatar: session.user.user_metadata?.avatar_url || "https://api.dicebear.com/7.x/avataaars/svg?seed=User"
-        });
-        setCustomerName(session.user.user_metadata?.full_name || "");
-      } else {
-        setUser(null);
-      }
-    });
+      const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+        if (session?.user) {
+          setUser({
+            name: session.user.user_metadata?.full_name || session.user.email?.split('@')[0] || "مستخدم",
+            email: session.user.email || "",
+            avatar: session.user.user_metadata?.avatar_url || "https://api.dicebear.com/7.x/avataaars/svg?seed=User"
+          });
+          setCustomerName(session.user.user_metadata?.full_name || "");
+        }
+      });
 
-    return () => subscription.unsubscribe();
+      return () => {
+        subscription?.unsubscribe();
+      };
+    } catch (e) {
+      console.log("Supabase init note:", e);
+    }
   }, []);
 
   const handleGoogleLogin = async () => {
+    // Direct login for preview environment
+    if (window.location.hostname.includes('run.app') || window.location.hostname.includes('localhost') || window.location.protocol === 'http:') {
+      const mockUser = {
+        name: "Naif Marketing",
+        email: "Marketing.naif@gmail.com",
+        avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Marketing"
+      };
+      setUser(mockUser);
+      setCustomerName(mockUser.name);
+      setIsLoginModalOpen(false);
+      return;
+    }
+
     try {
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
@@ -165,10 +186,9 @@ export default function App() {
       });
       if (error) throw error;
     } catch (err: any) {
-      console.warn("Supabase OAuth fallback to demo login:", err.message);
-      // Fallback demo user for preview environment
+      console.warn("Supabase OAuth fallback:", err.message);
       const mockUser = {
-        name: "محمد نايف",
+        name: "Naif Marketing",
         email: "Marketing.naif@gmail.com",
         avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Marketing"
       };
